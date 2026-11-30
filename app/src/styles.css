@@ -379,3 +379,34 @@ button, input, select { font: inherit; color: inherit; }
 }
 .toast > span { flex: 1; }
 .btn:disabled { opacity: 0.6; cursor: default; }
+
+/* ---- Sign-in and account (D23) ---- */
+.login {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+}
+.login__logo { border-radius: 22px; }
+.login h1 { font-size: 1.8rem; }
+.login__google { max-width: 320px; gap: 10px; margin-top: 12px; }
+.login__g {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  color: #4285f4;
+  font-weight: 800;
+}
+.login__error { color: var(--red); font-weight: 600; }
+.account { display: flex; align-items: center; gap: 12px; }
+.account__avatar { width: 44px; height: 44px; border-radius: 50%; }
+.account__text { display: flex; flex-direction: column; min-width: 0; }
+.account__text .muted { overflow: hidden; text-overflow: ellipsis; }
+.notice { display: flex; flex-direction: column; gap: 8px; background: var(--warn-bg); border-radius: 10px; padding: 10px 12px; }

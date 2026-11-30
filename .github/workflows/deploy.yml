@@ -30,6 +30,10 @@ jobs:
           cache-dependency-path: app/package-lock.json
       - run: npm ci
       - run: npm run build
+        env:
+          # Public Neon endpoints (repository variables, not secrets) – D23
+          VITE_NEON_AUTH_URL: ${{ vars.VITE_NEON_AUTH_URL }}
+          VITE_NEON_DATA_API_URL: ${{ vars.VITE_NEON_DATA_API_URL }}
       # GitHub Pages has no SPA rewrites: serve the app for deep links such as /gym-tracker/exercise/...
       - run: cp dist/index.html dist/404.html
       - uses: actions/configure-pages@v6

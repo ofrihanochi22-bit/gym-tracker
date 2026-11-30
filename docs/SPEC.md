@@ -64,9 +64,10 @@
 - `warmup` (קטלוג סטטי ב־JSON, `app/data/warmup.json`): id, name_he, media_id, dose_he, tips_he[], regions[] (ריק = מתאים לכל אימון).
 - `regions` (קטלוג סטטי ב־JSON, `app/data/regions.json`): id, name_he, muscles[{id, name_he}] – שמות בעברית וסדר התצוגה של אזורים ושרירים.
 - `exercises` (קטלוג סטטי ב־JSON, `app/data/exercises.json`): id, region, muscle, type (`free_weight` / `machine` / `bodyweight`), name_he, tips_he[], mistakes_he[], media_id (מזהה ב־Free Exercise DB).
-- `workouts`: id, user_id, started_at, ended_at, regions[].
-- `exercise_logs`: id, workout_id, user_id, exercise_id, sets, reps, weight_kg, note, created_at.
-- `user_settings`: user_id, rest_timer_enabled, rest_seconds.
+- `workouts`: id, user_id, started_at, ended_at, regions[], updated_at, deleted_at.
+- `exercise_logs`: id, workout_id, user_id, exercise_id, sets, reps, weight_kg, note, created_at, updated_at, deleted_at.
+- `user_settings`: user_id, rest_timer_enabled, rest_seconds, updated_at.
+- ב־Neon הטבלאות מוגנות ב־RLS (כל משתמש רואה רק את השורות שלו). הסכמה נמצאת ב־`db/migrations/`. במכשיר נשמר גם דגל מקומי `dirty` לסנכרון.
 
 ## 5ג. לוגיקה
 - **המלצת אזור:** האזור עם הכי הרבה ימים מאז האימון האחרון בו. אזור שעוד לא אומן מקבל עדיפות.
@@ -130,3 +131,6 @@
 | D20 | חימום | בתחילת אימון מוצע חימום של 8–10 דקות: אירובי קל ותנועות דינמיות למפרקים, לפי האזורים שנבחרו, עם הדגמה מ־Free Exercise DB ו־1–2 דגשים לכל תנועה. אפשר לדלג. החימום לא מתועד בהיסטוריה, ומצבו נשמר במכשיר לאימון הנוכחי בלבד. |
 | D21 | PWA | vite-plugin-pwa (generateSW). מעטפת האפליקציה נשמרת מראש. תמונות ההדגמה נשמרות במטמון (CacheFirst) כשצופים בהן, ואפשר להוריד את כולן מראש מההגדרות (כ־7MB). עדכון גרסה מוצג כהודעה, והמשתמש בוחר מתי לרענן (לא באמצע אימון). מוצג פס "אין חיבור". האפליקציה מבקשת אחסון קבוע (`storage.persist`) כדי שהנתונים במכשיר לא יימחקו. |
 | D22 | אירוח (מחליף את החלק של Vercel ב־D8) | GitHub Pages ממאגר ציבורי `ofrihanochi22-bit/gym-tracker`, בכתובת `https://ofrihanochi22-bit.github.io/gym-tracker/`. פריסה אוטומטית ב־GitHub Actions. קישורים ישירים עובדים דרך `404.html`, עותק של `index.html`. ה־commits משתמשים בכתובת ה־noreply של GitHub. Neon נשאר לנתונים ולהתחברות. |
+| D23 | התחברות ונתונים בענן | פרויקט Neon `gym-tracker` (Frankfurt, Postgres 17) עם Managed Better Auth (Google) ו־Data API. הטבלאות מוגנות ב־RLS לפי `auth.user_id()`. לתפקיד ה־API אין הרשאת DELETE. כתובות ה־Auth וה־Data API ציבוריות, ונשמרות ב־`.env.local` וב־Repository Variables של GitHub. החשבון המחובר נשמר במכשיר, כך שהאפליקציה נפתחת גם בלי חיבור. מחליף את D18: הנתונים המקומיים עוברים לחשבון בהתחברות הראשונה. |
+| D24 | סנכרון | המכשיר הוא המקור הראשי (local-first). כל כתיבה מסמנת `dirty`. הסנכרון דוחף שורות מסומנות (upsert) ומושך שורות שה־`updated_at` שלהן בשרת חדש מהסמן האחרון. שינוי מקומי שעוד לא נדחף לא נדרס. בפועל, המכשיר האחרון שדוחף קובע. הסנכרון רץ אחרי כל שמירה (השהיה של 2 שניות), בפתיחה, בחזרת חיבור, בחזרה לאפליקציה וכל 5 דקות. בהתנתקות הנתונים נמחקים מהמכשיר. |
+| D25 | מחיקה רכה | מחיקת תרגיל מאימון, או ביטול אימון ריק, מסמנת `deleted_at` ולא מוחקת שורה. כך המחיקה מגיעה לכל המכשירים. |

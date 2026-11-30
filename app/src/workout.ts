@@ -1,12 +1,25 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useCallback, useEffect, useState } from 'react';
-import { db, DEFAULT_SETTINGS, LOCAL_USER_ID, newId, type ExerciseLog, type UserSettings, type Workout } from './db';
+import { getAccount } from './auth';
+import { db, DEFAULT_SETTINGS, LOCAL_USER_ID, newId, nowIso, type ExerciseLog, type UserSettings, type Workout } from './db';
+import { scheduleSync } from './sync';
 
 /** A workout left open longer than this is closed automatically (the user forgot to end it). */
 const STALE_WORKOUT_MS = 12 * 60 * 60 * 1000;
 
+/** Owner of new records: the signed-in account (D23), or the stage-2 placeholder before the first sign-in. */
+function currentUserId(): string {
+  return getAccount()?.id ?? LOCAL_USER_ID;
+}
+
+const alive = <T extends { deleted_at: string | null }>(row: T) => !row.deleted_at;
+
 async function findActiveWorkout(): Promise<Workout | undefined> {
-  const open = await db.workouts.orderBy('started_at').reverse().filter((w) => !w.ended_at).toArray();
+  const open = await db.workouts
+    .orderBy('started_at')
+    .reverse()
+    .filter((w) => alive(w) && !w.ended_at)
+    .toArray();
   let active: Workout | undefined;
   for (const w of open) {
     const age = Date.now() - new Date(w.started_at).getTime();
@@ -21,33 +34,49 @@ async function findActiveWorkout(): Promise<Workout | undefined> {
 
 /** Returns the active workout, starting one if needed, and records the region in it. */
 export async function enterRegion(regionId: string): Promise<Workout> {
-  return db.transaction('rw', db.workouts, db.exercise_logs, async () => {
-    let workout = await findActiveWorkout();
-    if (!workout) {
-      workout = { id: newId(), user_id: LOCAL_USER_ID, started_at: new Date().toISOString(), ended_at: null, regions: [] };
-      await db.workouts.add(workout);
+  const workout = await db.transaction('rw', db.workouts, db.exercise_logs, async () => {
+    let w = await findActiveWorkout();
+    if (!w) {
+      w = {
+        id: newId(),
+        user_id: currentUserId(),
+        started_at: nowIso(),
+        ended_at: null,
+        regions: [],
+        updated_at: nowIso(),
+        deleted_at: null,
+        dirty: 1,
+      };
+      await db.workouts.add(w);
     }
-    if (!workout.regions.includes(regionId)) {
-      workout.regions = [...workout.regions, regionId];
-      await db.workouts.update(workout.id, { regions: workout.regions });
+    if (!w.regions.includes(regionId)) {
+      w.regions = [...w.regions, regionId];
+      await db.workouts.update(w.id, { regions: w.regions, updated_at: nowIso(), dirty: 1 });
     }
-    return workout;
+    return w;
   });
+  scheduleSync();
+  return workout;
 }
 
-/** Ends the workout. A workout without any logged exercise is discarded instead of kept in history. */
+/** Ends the workout. A workout without any logged exercise is discarded (soft delete) instead of kept in history. */
 export async function endWorkout(workoutId: string): Promise<void> {
-  const logs = await db.exercise_logs.where('workout_id').equals(workoutId).toArray();
+  const logs = (await db.exercise_logs.where('workout_id').equals(workoutId).toArray()).filter(alive);
   if (logs.length === 0) {
-    await db.workouts.delete(workoutId);
+    await db.workouts.update(workoutId, { deleted_at: nowIso(), updated_at: nowIso(), dirty: 1 });
   } else {
     const lastLog = logs.reduce((a, b) => (a.created_at > b.created_at ? a : b));
     const now = Date.now();
     const started = (await db.workouts.get(workoutId))?.started_at;
     const stale = started && now - new Date(started).getTime() >= STALE_WORKOUT_MS;
-    await db.workouts.update(workoutId, { ended_at: stale ? lastLog.created_at : new Date(now).toISOString() });
+    await db.workouts.update(workoutId, {
+      ended_at: stale ? lastLog.created_at : new Date(now).toISOString(),
+      updated_at: nowIso(),
+      dirty: 1,
+    });
   }
   clearSkipped(workoutId);
+  scheduleSync();
 }
 
 export interface LogInput {
@@ -63,31 +92,40 @@ export async function saveExerciseLog(workoutId: string, exerciseId: string, inp
     const existing = await db.exercise_logs
       .where('workout_id')
       .equals(workoutId)
-      .filter((l) => l.exercise_id === exerciseId)
+      .filter((l) => alive(l) && l.exercise_id === exerciseId)
       .first();
     const log: ExerciseLog = {
       id: existing?.id ?? newId(),
       workout_id: workoutId,
-      user_id: LOCAL_USER_ID,
+      user_id: currentUserId(),
       exercise_id: exerciseId,
       ...input,
       note: input.note.trim(),
-      created_at: new Date().toISOString(),
+      created_at: existing?.created_at ?? nowIso(),
+      updated_at: nowIso(),
+      deleted_at: null,
+      dirty: 1,
     };
     await db.exercise_logs.put(log);
   });
+  scheduleSync();
 }
 
 export async function deleteExerciseLog(logId: string): Promise<void> {
-  await db.exercise_logs.delete(logId);
+  await db.exercise_logs.update(logId, { deleted_at: nowIso(), updated_at: nowIso(), dirty: 1 });
+  scheduleSync();
 }
 
-// ---- Hooks ----
+// ---- Hooks (deleted rows are hidden everywhere) ----
 
 export function useActiveWorkout(): Workout | null | undefined {
   // undefined = still loading, null = no active workout
   return useLiveQuery(async () => {
-    const latestOpen = await db.workouts.orderBy('started_at').reverse().filter((w) => !w.ended_at).first();
+    const latestOpen = await db.workouts
+      .orderBy('started_at')
+      .reverse()
+      .filter((w) => alive(w) && !w.ended_at)
+      .first();
     if (!latestOpen || Date.now() - new Date(latestOpen.started_at).getTime() >= STALE_WORKOUT_MS) return null;
     return latestOpen;
   });
@@ -99,12 +137,13 @@ export async function closeStaleWorkouts(): Promise<void> {
 }
 
 export function useAllLogs(): ExerciseLog[] | undefined {
-  return useLiveQuery(() => db.exercise_logs.orderBy('created_at').reverse().toArray());
+  return useLiveQuery(() => db.exercise_logs.orderBy('created_at').reverse().filter(alive).toArray());
 }
 
 export function useWorkoutLogs(workoutId: string | undefined): ExerciseLog[] | undefined {
   return useLiveQuery(
-    async () => (workoutId ? db.exercise_logs.where('workout_id').equals(workoutId).sortBy('created_at') : []),
+    async () =>
+      workoutId ? (await db.exercise_logs.where('workout_id').equals(workoutId).sortBy('created_at')).filter(alive) : [],
     [workoutId],
   );
 }
@@ -112,22 +151,27 @@ export function useWorkoutLogs(workoutId: string | undefined): ExerciseLog[] | u
 /** Logs for one exercise, newest first. */
 export function useExerciseHistory(exerciseId: string): ExerciseLog[] | undefined {
   return useLiveQuery(
-    async () => (await db.exercise_logs.where('exercise_id').equals(exerciseId).sortBy('created_at')).reverse(),
+    async () => (await db.exercise_logs.where('exercise_id').equals(exerciseId).sortBy('created_at')).filter(alive).reverse(),
     [exerciseId],
   );
 }
 
 export function useFinishedWorkouts(): Workout[] | undefined {
-  return useLiveQuery(async () => (await db.workouts.orderBy('started_at').reverse().toArray()).filter((w) => w.ended_at));
+  return useLiveQuery(async () =>
+    (await db.workouts.orderBy('started_at').reverse().toArray()).filter((w) => alive(w) && w.ended_at),
+  );
 }
 
 export function useSettings(): UserSettings {
-  return useLiveQuery(() => db.user_settings.get(LOCAL_USER_ID)) ?? DEFAULT_SETTINGS;
+  const userId = currentUserId();
+  return useLiveQuery(() => db.user_settings.get(userId), [userId]) ?? { ...DEFAULT_SETTINGS, user_id: userId };
 }
 
-export async function updateSettings(patch: Partial<Omit<UserSettings, 'user_id'>>): Promise<void> {
-  const current = (await db.user_settings.get(LOCAL_USER_ID)) ?? DEFAULT_SETTINGS;
-  await db.user_settings.put({ ...current, ...patch });
+export async function updateSettings(patch: Partial<Pick<UserSettings, 'rest_timer_enabled' | 'rest_seconds'>>): Promise<void> {
+  const userId = currentUserId();
+  const current = (await db.user_settings.get(userId)) ?? { ...DEFAULT_SETTINGS, user_id: userId };
+  await db.user_settings.put({ ...current, ...patch, updated_at: nowIso(), dirty: 1 });
+  scheduleSync();
 }
 
 // ---- Skips (per workout, kept on the device only – D18) ----
