@@ -1,0 +1,82 @@
+[
+  {
+    "id": "light-cardio",
+    "name_he": "אירובי קל",
+    "media_id": "Walking_Treadmill",
+    "dose_he": "5 דקות",
+    "tips_he": ["הליכה מהירה בהליכון או אופניים נייחים", "קצב שמאפשר לדבר, עד הזעה קלה"],
+    "regions": []
+  },
+  {
+    "id": "arm-circles",
+    "name_he": "סיבובי ידיים",
+    "media_id": "Arm_Circles",
+    "dose_he": "15 שניות לכל כיוון",
+    "tips_he": ["ידיים ישרות לצדדים בגובה הכתפיים", "להתחיל במעגלים קטנים ולהגדיל בהדרגה"],
+    "regions": ["chest", "back", "shoulders", "arms"]
+  },
+  {
+    "id": "shoulder-circles",
+    "name_he": "סיבובי כתפיים",
+    "media_id": "Shoulder_Circles",
+    "dose_he": "10 חזרות לכל כיוון",
+    "tips_he": ["ידיים רפויות לצד הגוף", "לגלגל את הכתפיים קדימה, למעלה ואחורה בתנועה רחבה"],
+    "regions": ["chest", "back", "shoulders", "arms"]
+  },
+  {
+    "id": "wrist-circles",
+    "name_he": "סיבובי שורש כף יד",
+    "media_id": "Wrist_Circles",
+    "dose_he": "10 חזרות לכל כיוון",
+    "tips_he": ["ידיים מושטות קדימה או לצדדים", "רק שורשי כפות הידיים זזים"],
+    "regions": ["chest", "arms"]
+  },
+  {
+    "id": "inchworm",
+    "name_he": "תולעת (Inchworm)",
+    "media_id": "Inchworm",
+    "dose_he": "5 חזרות",
+    "tips_he": ["ללכת עם הידיים קדימה עד עמידת שכיבת סמיכה, ואז לקרב את הרגליים לידיים", "לכופף ברכיים מעט אם אין גמישות"],
+    "regions": ["chest", "back", "shoulders", "core", "legs"]
+  },
+  {
+    "id": "cat-cow",
+    "name_he": "חתול–פרה",
+    "media_id": "Cat_Stretch",
+    "dose_he": "8 חזרות",
+    "tips_he": ["בעמידת שש, לעגל את הגב למעלה ואז לקשת אותו בעדינות", "תנועה איטית עם הנשימה"],
+    "regions": ["back", "core"]
+  },
+  {
+    "id": "hip-circles",
+    "name_he": "סיבובי אגן ברגל מורמת",
+    "media_id": "Standing_Hip_Circles",
+    "dose_he": "8 חזרות לכל רגל",
+    "tips_he": ["להחזיק במוט או בקיר לאיזון", "ברך ב־90 מעלות, לצייר עיגול גדול עם הברך"],
+    "regions": ["legs", "core", "back"]
+  },
+  {
+    "id": "knee-circles",
+    "name_he": "סיבובי ברכיים",
+    "media_id": "Knee_Circles",
+    "dose_he": "10 חזרות לכל כיוון",
+    "tips_he": ["רגליים צמודות, ידיים על הברכיים או המותניים", "תנועה רכה, בלי לחץ על הברך"],
+    "regions": ["legs"]
+  },
+  {
+    "id": "ankle-circles",
+    "name_he": "סיבובי קרסוליים",
+    "media_id": "Ankle_Circles",
+    "dose_he": "10 חזרות לכל רגל",
+    "tips_he": ["להחזיק במשהו יציב לאיזון", "לצייר עיגול עם הבוהן הגדולה"],
+    "regions": ["legs"]
+  },
+  {
+    "id": "warmup-squat",
+    "name_he": "סקוואט חימום",
+    "media_id": "Bodyweight_Squat",
+    "dose_he": "10 חזרות",
+    "tips_he": ["קצב איטי, טווח שגדל מחזרה לחזרה", "עקבים על הרצפה וחזה זקוף"],
+    "regions": ["legs"]
+  }
+]

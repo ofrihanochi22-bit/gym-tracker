@@ -1,5 +1,6 @@
 import exercisesJson from '../data/exercises.json';
 import regionsJson from '../data/regions.json';
+import warmupJson from '../data/warmup.json';
 
 export type ExerciseType = 'free_weight' | 'machine' | 'bodyweight';
 
@@ -23,6 +24,23 @@ export interface Region {
   id: string;
   name_he: string;
   muscles: Muscle[];
+}
+
+/** A warm-up move (D20). Empty `regions` means it fits every workout. */
+export interface WarmupMove {
+  id: string;
+  name_he: string;
+  media_id: string;
+  dose_he: string;
+  tips_he: string[];
+  regions: string[];
+}
+
+export const warmupMoves = warmupJson as WarmupMove[];
+
+/** General moves first, then those that match any of the workout's regions (file order). */
+export function warmupFor(regionIds: string[]): WarmupMove[] {
+  return warmupMoves.filter((m) => m.regions.length === 0 || m.regions.some((r) => regionIds.includes(r)));
 }
 
 export const exercises = exercisesJson as Exercise[];

@@ -1,7 +1,7 @@
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import { exercisesFor, getExercise, getRegion } from '../catalog';
 import ScreenHeader from '../components/ScreenHeader';
-import { useActiveWorkout, useSkipped, useWorkoutLogs } from '../workout';
+import { useActiveWorkout, useSkipped, useWarmup, useWorkoutLogs } from '../workout';
 
 export default function RegionScreen() {
   const { regionId = '' } = useParams();
@@ -10,12 +10,29 @@ export default function RegionScreen() {
   const workout = useActiveWorkout();
   const logs = useWorkoutLogs(workout?.id);
   const { isSkipped, toggle } = useSkipped(workout?.id);
+  const warmup = useWarmup(workout?.id);
+  // Offer the warm-up until something is logged or the user finishes/dismisses it.
+  const showWarmup = workout && logs?.length === 0 && !warmup.isClosed;
 
   if (!region) return <Navigate to="/" replace />;
 
   return (
     <>
       <ScreenHeader title={region.name_he} subtitle="בחר שריר" back="/" />
+      {showWarmup && (
+        <section className="card warmup-offer">
+          <strong>🔥 חימום מומלץ · כ־8–10 דקות</strong>
+          <span className="muted">אירובי קל ותנועות למפרקים שיעבדו היום.</span>
+          <div className="warmup-offer__actions">
+            <button type="button" className="btn btn--primary" onClick={() => navigate('/warmup')}>
+              לחימום
+            </button>
+            <button type="button" className="btn btn--ghost" onClick={warmup.close}>
+              דלג
+            </button>
+          </div>
+        </section>
+      )}
       <ul className="list">
         {region.muscles.map((muscle) => {
           const done = (logs ?? []).filter((l) => {

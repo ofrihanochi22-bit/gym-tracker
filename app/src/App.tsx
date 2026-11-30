@@ -8,6 +8,7 @@ import ExerciseScreen from './screens/ExerciseScreen';
 import Summary from './screens/Summary';
 import History from './screens/History';
 import Settings from './screens/Settings';
+import Warmup from './screens/Warmup';
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
           <Route path="/region/:regionId" element={<RegionScreen />} />
           <Route path="/region/:regionId/:muscleId" element={<MuscleScreen />} />
           <Route path="/exercise/:exerciseId" element={<ExerciseScreen />} />
+          <Route path="/warmup" element={<Warmup />} />
           <Route path="/summary" element={<Summary />} />
           <Route path="/history" element={<History />} />
           <Route path="/settings" element={<Settings />} />

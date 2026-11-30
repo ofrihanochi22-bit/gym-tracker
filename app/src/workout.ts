@@ -172,3 +172,16 @@ export function useSkipped(workoutId: string | undefined) {
 
   return { isSkipped: (key: string) => skipped.includes(key), toggle };
 }
+
+/** Warm-up state of the current workout, kept with the skips: "warmup:closed" and "warmup-move:<id>". */
+export function useWarmup(workoutId: string | undefined) {
+  const { isSkipped, toggle } = useSkipped(workoutId);
+  return {
+    isClosed: isSkipped('warmup:closed'),
+    close: () => {
+      if (!isSkipped('warmup:closed')) toggle('warmup:closed');
+    },
+    isMoveDone: (moveId: string) => isSkipped(`warmup-move:${moveId}`),
+    toggleMove: (moveId: string) => toggle(`warmup-move:${moveId}`),
+  };
+}

@@ -324,3 +324,26 @@ button, input, select { font: inherit; color: inherit; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { min-height: 44px; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); cursor: pointer; font-weight: 600; }
 .chip[aria-checked='true'] { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+
+/* ---- Warm-up (D20) ---- */
+.warmup-offer { border-color: var(--accent); }
+.warmup-offer__actions { display: flex; gap: 8px; }
+.warmup-offer__actions .btn--primary { flex: 1; min-height: var(--tap); }
+.warmup-card {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 12px;
+  align-items: start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px;
+}
+.warmup-card.is-done { opacity: 0.6; }
+.demo--small { aspect-ratio: 1; border-radius: 10px; }
+.demo--small.demo--empty { font-size: 0.8rem; padding: 4px; }
+.warmup-card__body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.warmup-card__dose { color: var(--accent); font-weight: 700; }
+.warmup-card__tips { font-size: 0.9rem; color: var(--muted); }
+.warmup-card .btn { align-self: flex-start; margin-top: 4px; }
+.btn--done { background: var(--ok-bg); color: var(--green); }
