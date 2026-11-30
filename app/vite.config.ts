@@ -5,7 +5,11 @@ import { VitePWA } from 'vite-plugin-pwa';
 /** Cache for Free Exercise DB demo images; the app also fills it from Settings (see src/offline.ts). */
 const MEDIA_CACHE = 'exercise-media-v1';
 
-export default defineConfig({
+/** GitHub Pages serves the app at https://<user>.github.io/gym-tracker/ (D22). Dev stays at the root. */
+const PAGES_BASE = '/gym-tracker/';
+
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? PAGES_BASE : '/',
   plugins: [
     react(),
     VitePWA({
@@ -19,8 +23,8 @@ export default defineConfig({
         description: 'מעקב אימוני כוח בחדר הכושר',
         lang: 'he',
         dir: 'rtl',
-        start_url: '/',
-        scope: '/',
+        start_url: './',
+        scope: './',
         display: 'standalone',
         orientation: 'portrait',
         theme_color: '#2563eb',
@@ -51,4 +55,4 @@ export default defineConfig({
     }),
   ],
   server: { port: 5173 },
-});
+}));
