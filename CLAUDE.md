@@ -13,7 +13,7 @@
 - **שלב 1 הושלם ואושר (30.11.2026):** `app/data/exercises.json` (71 תרגילים, 17 שרירים) ו־`app/data/regions.json`. כל ה־media_id אומתו.
 - ה־stack אושר (D16): Vite + React + TypeScript + Dexie. הקוד ב־`app/`.
 - **שלב 2 – אפליקציה מקומית: הושלם ואושר (30.11.2026).** מסך ההתחברות נדחה לשלב 4. נוסף מסך חימום (D20).
-- **שלב 3 – PWA: מומש (30.11.2026), ממתין לבדיקה של המשתמש בטלפון** (D21). בדיקת PWA: `npm run build && npm run preview` (ה־service worker לא פעיל ב־dev).
+- **שלב 3 – PWA: הושלם ואושר אחרי בדיקה בטלפון (30.11.2026)** (D21). בדיקת PWA: `npm run build && npm run preview` (ה־service worker לא פעיל ב־dev).
 - **פריסה (D22):** כל push ל־`main` מתפרסם אוטומטית ל־https://ofrihanochi22-bit.github.io/gym-tracker/ (שלב 5 בוצע מוקדם).
 - השלב הבא אחרי האישור: שלב 4 – Neon (התחברות עם Google וסנכרון). דורש יצירת משאבים בענן, ולכן צריך אישור.
 
