@@ -1,0 +1,55 @@
+[
+  {
+    "id": "chest",
+    "name_he": "חזה",
+    "muscles": [
+      { "id": "upper_chest", "name_he": "חזה עליון" },
+      { "id": "mid_lower_chest", "name_he": "חזה אמצעי/תחתון" }
+    ]
+  },
+  {
+    "id": "back",
+    "name_he": "גב",
+    "muscles": [
+      { "id": "lats", "name_he": "גב רחב (לאטס)" },
+      { "id": "upper_back_traps", "name_he": "גב עליון/טרפז" },
+      { "id": "lower_back", "name_he": "גב תחתון" }
+    ]
+  },
+  {
+    "id": "shoulders",
+    "name_he": "כתפיים",
+    "muscles": [
+      { "id": "front_delts", "name_he": "כתף קדמית" },
+      { "id": "side_delts", "name_he": "כתף צידית" },
+      { "id": "rear_delts", "name_he": "כתף אחורית" }
+    ]
+  },
+  {
+    "id": "arms",
+    "name_he": "ידיים",
+    "muscles": [
+      { "id": "biceps", "name_he": "יד קדמית (ביספס)" },
+      { "id": "triceps", "name_he": "יד אחורית (טריספס)" },
+      { "id": "forearms", "name_he": "אמות" }
+    ]
+  },
+  {
+    "id": "legs",
+    "name_he": "רגליים",
+    "muscles": [
+      { "id": "quads", "name_he": "ארבע־ראשי" },
+      { "id": "hamstrings", "name_he": "המסטרינג" },
+      { "id": "glutes", "name_he": "ישבן" },
+      { "id": "calves", "name_he": "תאומים" }
+    ]
+  },
+  {
+    "id": "core",
+    "name_he": "בטן / ליבה",
+    "muscles": [
+      { "id": "rectus_abdominis", "name_he": "בטן ישרה" },
+      { "id": "obliques", "name_he": "אלכסונים" }
+    ]
+  }
+]

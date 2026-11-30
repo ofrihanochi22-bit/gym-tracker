@@ -1,0 +1,712 @@
+[
+  {
+    "id": "incline-barbell-bench-press",
+    "region": "chest",
+    "muscle": "upper_chest",
+    "type": "free_weight",
+    "name_he": "לחיצת חזה בשיפוע חיובי במוט",
+    "tips_he": ["ספסל בשיפוע של 30–45 מעלות", "להוריד את המוט לחזה העליון, מתחת לעצם הבריח", "שכמות מכווצות לאחור ורגליים יציבות על הרצפה"],
+    "mistakes_he": ["שיפוע תלול מדי שמעביר את העבודה לכתפיים", "הקפצת המוט מהחזה"],
+    "media_id": "Barbell_Incline_Bench_Press_-_Medium_Grip"
+  },
+  {
+    "id": "incline-dumbbell-press",
+    "region": "chest",
+    "muscle": "upper_chest",
+    "type": "free_weight",
+    "name_he": "לחיצת חזה בשיפוע חיובי במשקולות יד",
+    "tips_he": ["להוריד את המשקולות לגובה החזה העליון", "מרפקים בזווית של כ־45 מעלות מהגוף", "לחבר את המשקולות למעלה בלי להקיש אותן"],
+    "mistakes_he": ["מרפקים פתוחים לצדדים ב־90 מעלות", "טווח תנועה קצר מדי"],
+    "media_id": "Incline_Dumbbell_Press"
+  },
+  {
+    "id": "incline-dumbbell-fly",
+    "region": "chest",
+    "muscle": "upper_chest",
+    "type": "free_weight",
+    "name_he": "פרפר בשיפוע חיובי במשקולות יד",
+    "tips_he": ["כיפוף קל וקבוע במרפקים לאורך כל התנועה", "לרדת עד מתיחה נוחה בחזה", "לחשוב על חיבוק עץ בזמן העלייה"],
+    "mistakes_he": ["כיפוף ויישור מרפקים שהופך את התרגיל ללחיצה", "משקל כבד מדי שמעמיס על הכתף"],
+    "media_id": "Incline_Dumbbell_Flyes"
+  },
+  {
+    "id": "machine-incline-chest-press",
+    "region": "chest",
+    "muscle": "upper_chest",
+    "type": "machine",
+    "name_he": "לחיצת חזה בשיפוע במכשיר",
+    "tips_he": ["לכוון את המושב כך שהידיות בגובה החזה העליון", "גב ושכמות צמודים למשענת", "לחזור לאט ולא לתת למשקולות לנחות"],
+    "mistakes_he": ["הרמת הכתפיים לכיוון האוזניים", "נעילה חזקה של המרפקים בסוף התנועה"],
+    "media_id": "Leverage_Incline_Chest_Press"
+  },
+  {
+    "id": "feet-elevated-push-up",
+    "region": "chest",
+    "muscle": "upper_chest",
+    "type": "bodyweight",
+    "name_he": "שכיבות סמיכה עם רגליים מוגבהות",
+    "tips_he": ["כפות רגליים על ספסל, ידיים מעט רחבות מהכתפיים", "גוף בקו ישר מהראש עד העקבים", "לרדת עד שהחזה כמעט נוגע ברצפה"],
+    "mistakes_he": ["אגן צונח או מורם", "ראש שנשלח קדימה לפני החזה"],
+    "media_id": "Push-Ups_With_Feet_Elevated"
+  },
+  {
+    "id": "barbell-bench-press",
+    "region": "chest",
+    "muscle": "mid_lower_chest",
+    "type": "free_weight",
+    "name_he": "לחיצת חזה במוט",
+    "tips_he": ["שכמות מכווצות לאחור ומטה, קשת קלה בגב", "להוריד את המוט לאמצע החזה בשליטה", "אחיזה מעט רחבה מהכתפיים"],
+    "mistakes_he": ["הרמת הישבן מהספסל", "מרפקים פתוחים ב־90 מעלות שמעמיסים על הכתף"],
+    "media_id": "Barbell_Bench_Press_-_Medium_Grip"
+  },
+  {
+    "id": "dumbbell-bench-press",
+    "region": "chest",
+    "muscle": "mid_lower_chest",
+    "type": "free_weight",
+    "name_he": "לחיצת חזה במשקולות יד",
+    "tips_he": ["להעלות את המשקולות לעמדה בעזרת הברכיים", "להוריד עד גובה החזה בשליטה", "לדחוף למעלה ומעט פנימה"],
+    "mistakes_he": ["ירידה מהירה מדי", "פרקי כף יד מכופפים לאחור"],
+    "media_id": "Dumbbell_Bench_Press"
+  },
+  {
+    "id": "dumbbell-fly",
+    "region": "chest",
+    "muscle": "mid_lower_chest",
+    "type": "free_weight",
+    "name_he": "פרפר במשקולות יד",
+    "tips_he": ["כיפוף קל וקבוע במרפקים", "לרדת עד מתיחה בחזה, לא מעבר לקו הכתפיים", "לעלות בתנועת קשת"],
+    "mistakes_he": ["ירידה עמוקה מדי שמעמיסה על הכתף", "משקל כבד שהופך את התנועה ללחיצה"],
+    "media_id": "Dumbbell_Flyes"
+  },
+  {
+    "id": "pec-deck",
+    "region": "chest",
+    "muscle": "mid_lower_chest",
+    "type": "machine",
+    "name_he": "פרפר במכשיר (פק דק)",
+    "tips_he": ["ידיות בגובה החזה", "לכווץ את החזה שנייה כשהידיים נפגשות", "לחזור לאט עד מתיחה נוחה"],
+    "mistakes_he": ["גב שמתרומם מהמשענת", "תנועה מהירה בלי שליטה בחזרה"],
+    "media_id": "Butterfly"
+  },
+  {
+    "id": "push-up",
+    "region": "chest",
+    "muscle": "mid_lower_chest",
+    "type": "bodyweight",
+    "name_he": "שכיבות סמיכה",
+    "tips_he": ["ידיים מעט רחבות מהכתפיים", "בטן וישבן מכווצים, גוף בקו ישר", "מתחילים? אפשר על הברכיים"],
+    "mistakes_he": ["אגן צונח", "טווח תנועה חלקי"],
+    "media_id": "Pushups"
+  },
+  {
+    "id": "lat-pulldown",
+    "region": "back",
+    "muscle": "lats",
+    "type": "machine",
+    "name_he": "פולי עליון באחיזה רחבה",
+    "tips_he": ["למשוך את המוט לחזה העליון", "להתחיל את התנועה בהורדת השכמות", "נטייה קלה לאחור, חזה פתוח"],
+    "mistakes_he": ["משיכה מאחורי הראש", "תנופה של כל הגוף לאחור"],
+    "media_id": "Wide-Grip_Lat_Pulldown"
+  },
+  {
+    "id": "one-arm-dumbbell-row",
+    "region": "back",
+    "muscle": "lats",
+    "type": "free_weight",
+    "name_he": "חתירה ביד אחת במשקולת",
+    "tips_he": ["יד וברך נתמכות על ספסל, גב ישר", "למשוך את המשקולת לכיוון המותן", "מרפק צמוד לגוף"],
+    "mistakes_he": ["סיבוב של פלג הגוף העליון", "משיכה עם הזרוע במקום עם הגב"],
+    "media_id": "One-Arm_Dumbbell_Row"
+  },
+  {
+    "id": "dumbbell-pullover",
+    "region": "back",
+    "muscle": "lats",
+    "type": "free_weight",
+    "name_he": "פולאובר במשקולת",
+    "tips_he": ["לאחוז משקולת אחת בשתי הידיים מעל החזה", "כיפוף קל וקבוע במרפקים", "לרדת מאחורי הראש עד מתיחה נוחה"],
+    "mistakes_he": ["כיפוף מרפקים שהופך את התרגיל לטריספס", "ירידה עמוקה מדי לכתף"],
+    "media_id": "Straight-Arm_Dumbbell_Pullover"
+  },
+  {
+    "id": "pull-up",
+    "region": "back",
+    "muscle": "lats",
+    "type": "bodyweight",
+    "name_he": "מתח",
+    "tips_he": ["אחיזה רחבה מעט מהכתפיים, כפות קדימה", "לעלות עד שהסנטר מעל המוט", "מתחילים? מכשיר עזר או גומייה"],
+    "mistakes_he": ["נדנוד ובעיטות ברגליים", "ירידה חלקית בלי יישור ידיים"],
+    "media_id": "Pullups"
+  },
+  {
+    "id": "bent-over-barbell-row",
+    "region": "back",
+    "muscle": "upper_back_traps",
+    "type": "free_weight",
+    "name_he": "חתירה במוט בהטיה",
+    "tips_he": ["גוף מוטה קדימה בכ־45 מעלות, גב ישר", "למשוך את המוט לבטן העליונה", "לכווץ את השכמות למעלה"],
+    "mistakes_he": ["גב מעוגל", "זקיפת הגוף בכל חזרה כדי להרים"],
+    "media_id": "Bent_Over_Barbell_Row"
+  },
+  {
+    "id": "chest-supported-dumbbell-row",
+    "region": "back",
+    "muscle": "upper_back_traps",
+    "type": "free_weight",
+    "name_he": "חתירה במשקולות על ספסל משופע",
+    "tips_he": ["חזה צמוד לספסל בשיפוע", "לקרב את השכמות זו לזו בראש התנועה", "אחיזה ניטרלית, כפות פונות פנימה"],
+    "mistakes_he": ["הרמת החזה מהספסל", "משיכה עם הכתפיים כלפי מעלה"],
+    "media_id": "Dumbbell_Incline_Row"
+  },
+  {
+    "id": "dumbbell-shrug",
+    "region": "back",
+    "muscle": "upper_back_traps",
+    "type": "free_weight",
+    "name_he": "משיכת כתפיים במשקולות",
+    "tips_he": ["להרים את הכתפיים ישר למעלה לכיוון האוזניים", "להחזיק שנייה למעלה", "ידיים ישרות לאורך כל התנועה"],
+    "mistakes_he": ["סיבוב הכתפיים במעגל", "כיפוף מרפקים"],
+    "media_id": "Dumbbell_Shrug"
+  },
+  {
+    "id": "seated-cable-row",
+    "region": "back",
+    "muscle": "upper_back_traps",
+    "type": "machine",
+    "name_he": "חתירה בכבל בישיבה",
+    "tips_he": ["גב זקוף וברכיים כפופות קלות", "למשוך את הידית לבטן", "לקרב שכמות ולחזור לאט"],
+    "mistakes_he": ["נדנוד הגוף קדימה ואחורה", "גב מעוגל בחזרה"],
+    "media_id": "Seated_Cable_Rows"
+  },
+  {
+    "id": "inverted-row",
+    "region": "back",
+    "muscle": "upper_back_traps",
+    "type": "bodyweight",
+    "name_he": "חתירה הפוכה",
+    "tips_he": ["מוט בגובה המותניים (סמית' או מתקן)", "גוף ישר כמו קרש", "למשוך את החזה עד המוט"],
+    "mistakes_he": ["אגן צונח", "ראש נשלח קדימה במקום החזה"],
+    "media_id": "Inverted_Row"
+  },
+  {
+    "id": "barbell-deadlift",
+    "region": "back",
+    "muscle": "lower_back",
+    "type": "free_weight",
+    "name_he": "דדליפט",
+    "tips_he": ["מוט צמוד לשוקיים לאורך כל התנועה", "גב ישר ובטן מכווצת לפני ההרמה", "לדחוף את הרצפה עם הרגליים"],
+    "mistakes_he": ["גב מעוגל", "מוט שמתרחק מהגוף"],
+    "media_id": "Barbell_Deadlift"
+  },
+  {
+    "id": "good-morning",
+    "region": "back",
+    "muscle": "lower_back",
+    "type": "free_weight",
+    "name_he": "גוד מורנינג",
+    "tips_he": ["משקל קל, מוט על הגב העליון", "לדחוף את האגן לאחור עם ברכיים כפופות קלות", "לרדת עד שהגב כמעט מקביל לרצפה"],
+    "mistakes_he": ["גב מעוגל", "משקל כבד מדי"],
+    "media_id": "Stiff_Leg_Barbell_Good_Morning"
+  },
+  {
+    "id": "back-extension",
+    "region": "back",
+    "muscle": "lower_back",
+    "type": "machine",
+    "name_he": "פשיטת גו בספסל היפראקסטנשן",
+    "tips_he": ["כרית בגובה עצמות האגן", "לעלות עד קו ישר עם הרגליים", "ידיים על החזה או מאחורי הראש"],
+    "mistakes_he": ["עלייה מעבר לקו ישר (קשת חזקה בגב)", "תנופה מהירה"],
+    "media_id": "Hyperextensions_Back_Extensions"
+  },
+  {
+    "id": "superman",
+    "region": "back",
+    "muscle": "lower_back",
+    "type": "bodyweight",
+    "name_he": "סופרמן",
+    "tips_he": ["שכיבה על הבטן, ידיים מתוחות קדימה", "להרים ידיים, חזה ורגליים יחד", "להחזיק 2 שניות למעלה"],
+    "mistakes_he": ["הרמת הראש לאחור במקום מבט לרצפה", "תנועה מהירה בלי החזקה"],
+    "media_id": "Superman"
+  },
+  {
+    "id": "standing-barbell-overhead-press",
+    "region": "shoulders",
+    "muscle": "front_delts",
+    "type": "free_weight",
+    "name_he": "לחיצת כתפיים במוט בעמידה",
+    "tips_he": ["בטן וישבן מכווצים", "לדחוף את המוט בקו ישר מעל הראש", "להזיז את הראש מעט לאחור כשהמוט עובר"],
+    "mistakes_he": ["קשת חזקה בגב התחתון", "דחיפה עם הרגליים"],
+    "media_id": "Standing_Military_Press"
+  },
+  {
+    "id": "seated-dumbbell-shoulder-press",
+    "region": "shoulders",
+    "muscle": "front_delts",
+    "type": "free_weight",
+    "name_he": "לחיצת כתפיים במשקולות בישיבה",
+    "tips_he": ["משענת כמעט זקופה", "להוריד עד גובה האוזניים", "מרפקים מעט לפני הגוף"],
+    "mistakes_he": ["גב שמתרחק מהמשענת", "הקשת משקולות למעלה"],
+    "media_id": "Seated_Dumbbell_Press"
+  },
+  {
+    "id": "front-dumbbell-raise",
+    "region": "shoulders",
+    "muscle": "front_delts",
+    "type": "free_weight",
+    "name_he": "הרחקה קדמית במשקולות",
+    "tips_he": ["להרים עד גובה הכתפיים", "כיפוף קל במרפקים", "לרדת לאט"],
+    "mistakes_he": ["תנופה מהגב", "הרמה מעל גובה הראש"],
+    "media_id": "Front_Dumbbell_Raise"
+  },
+  {
+    "id": "machine-shoulder-press",
+    "region": "shoulders",
+    "muscle": "front_delts",
+    "type": "machine",
+    "name_he": "לחיצת כתפיים במכשיר",
+    "tips_he": ["ידיות בגובה הכתפיים בנקודת ההתחלה", "גב צמוד למשענת", "לא לנעול מרפקים למעלה"],
+    "mistakes_he": ["מושב נמוך מדי", "הרמת הכתפיים לאוזניים"],
+    "media_id": "Machine_Shoulder_Military_Press"
+  },
+  {
+    "id": "dumbbell-lateral-raise",
+    "region": "shoulders",
+    "muscle": "side_delts",
+    "type": "free_weight",
+    "name_he": "הרחקה צידית במשקולות",
+    "tips_he": ["להרים לצדדים עד גובה הכתפיים", "המרפק מוביל את התנועה", "משקל קל ושליטה מלאה"],
+    "mistakes_he": ["תנופה מהגוף", "הרמת הכתפיים לכיוון האוזניים"],
+    "media_id": "Side_Lateral_Raise"
+  },
+  {
+    "id": "dumbbell-upright-row",
+    "region": "shoulders",
+    "muscle": "side_delts",
+    "type": "free_weight",
+    "name_he": "חתירה אנכית במשקולות",
+    "tips_he": ["למשוך את המשקולות צמוד לגוף", "מרפקים מובילים ונשארים מעל פרקי הידיים", "לעצור בגובה החזה התחתון"],
+    "mistakes_he": ["משיכה גבוהה מדי שלוחצת על הכתף", "משקל כבד מדי"],
+    "media_id": "Standing_Dumbbell_Upright_Row"
+  },
+  {
+    "id": "cable-lateral-raise",
+    "region": "shoulders",
+    "muscle": "side_delts",
+    "type": "machine",
+    "name_he": "הרחקה צידית בכבל ביד אחת",
+    "tips_he": ["עמידה בצד הכבל, אחיזה ביד הרחוקה", "להרים עד גובה הכתף", "לחזור לאט עם מתח רציף"],
+    "mistakes_he": ["הטיית הגוף הצידה כדי להרים", "כיפוף מרפק שמשתנה"],
+    "media_id": "Standing_Low-Pulley_Deltoid_Raise"
+  },
+  {
+    "id": "incline-reverse-fly",
+    "region": "shoulders",
+    "muscle": "rear_delts",
+    "type": "free_weight",
+    "name_he": "פרפר הפוך על ספסל משופע",
+    "tips_he": ["בטן על ספסל בשיפוע, ידיים תלויות", "לפתוח לצדדים בקשת עם כיפוף קל במרפק", "משקל קל"],
+    "mistakes_he": ["קירוב שכמות במקום עבודה מהכתף", "הרמת החזה מהספסל"],
+    "media_id": "Reverse_Flyes"
+  },
+  {
+    "id": "seated-bent-over-rear-delt-raise",
+    "region": "shoulders",
+    "muscle": "rear_delts",
+    "type": "free_weight",
+    "name_he": "הרחקה לאחור בישיבה בהטיה",
+    "tips_he": ["ישיבה בקצה ספסל, חזה קרוב לברכיים", "להרים לצדדים עד גובה הכתף", "גב ישר"],
+    "mistakes_he": ["הזדקפות הגוף בזמן ההרמה", "תנופה"],
+    "media_id": "Seated_Bent-Over_Rear_Delt_Raise"
+  },
+  {
+    "id": "reverse-pec-deck",
+    "region": "shoulders",
+    "muscle": "rear_delts",
+    "type": "machine",
+    "name_he": "פרפר הפוך במכשיר",
+    "tips_he": ["חזה צמוד למשענת", "ידיות בגובה הכתפיים", "לפתוח לאחור עד קו הגוף"],
+    "mistakes_he": ["משיכה מעבר לקו הגוף", "הרמת הכתפיים"],
+    "media_id": "Reverse_Machine_Flyes"
+  },
+  {
+    "id": "barbell-curl",
+    "region": "arms",
+    "muscle": "biceps",
+    "type": "free_weight",
+    "name_he": "כפיפת מרפקים במוט",
+    "tips_he": ["מרפקים צמודים לגוף ולא זזים", "לכופף עד כיווץ מלא", "לרדת לאט עד יישור"],
+    "mistakes_he": ["תנופה מהגב", "מרפקים שזזים קדימה"],
+    "media_id": "Barbell_Curl"
+  },
+  {
+    "id": "dumbbell-curl",
+    "region": "arms",
+    "muscle": "biceps",
+    "type": "free_weight",
+    "name_he": "כפיפת מרפקים במשקולות",
+    "tips_he": ["לסובב את כף היד כלפי מעלה במהלך ההרמה", "מרפקים צמודים לגוף", "שליטה בירידה"],
+    "mistakes_he": ["טווח תנועה חלקי", "נדנוד הגוף"],
+    "media_id": "Dumbbell_Bicep_Curl"
+  },
+  {
+    "id": "hammer-curl",
+    "region": "arms",
+    "muscle": "biceps",
+    "type": "free_weight",
+    "name_he": "כפיפת פטישים",
+    "tips_he": ["אחיזה ניטרלית, אגודל למעלה", "מרפקים צמודים לגוף", "עובד גם על האמות"],
+    "mistakes_he": ["סיבוב כף היד במהלך התנועה", "תנופה"],
+    "media_id": "Hammer_Curls"
+  },
+  {
+    "id": "cable-curl",
+    "region": "arms",
+    "muscle": "biceps",
+    "type": "machine",
+    "name_he": "כפיפת מרפקים בכבל",
+    "tips_he": ["כבל תחתון עם מוט ישר", "מרפקים צמודים לגוף", "מתח רציף גם בירידה"],
+    "mistakes_he": ["הטיית הגוף לאחור", "יציאה עם המרפקים קדימה"],
+    "media_id": "Standing_Biceps_Cable_Curl"
+  },
+  {
+    "id": "chin-up",
+    "region": "arms",
+    "muscle": "biceps",
+    "type": "bodyweight",
+    "name_he": "מתח באחיזה הפוכה",
+    "tips_he": ["כפות ידיים פונות אליך, ברוחב כתפיים", "לעלות עד שהסנטר מעל המוט", "מתחילים? מכשיר עזר או גומייה"],
+    "mistakes_he": ["נדנוד ובעיטות", "ירידה חלקית"],
+    "media_id": "Chin-Up"
+  },
+  {
+    "id": "ez-bar-skullcrusher",
+    "region": "arms",
+    "muscle": "triceps",
+    "type": "free_weight",
+    "name_he": "פשיטת מרפקים בשכיבה במוט EZ (סקל קראשר)",
+    "tips_he": ["זרועות עליונות קבועות ומאונכות", "להוריד את המוט למצח או מעט מאחוריו", "מרפקים פונים קדימה"],
+    "mistakes_he": ["מרפקים שנפתחים לצדדים", "תזוזה של הכתפיים במקום של המרפק בלבד"],
+    "media_id": "EZ-Bar_Skullcrusher"
+  },
+  {
+    "id": "overhead-dumbbell-triceps-extension",
+    "region": "arms",
+    "muscle": "triceps",
+    "type": "free_weight",
+    "name_he": "פשיטת מרפקים מעל הראש במשקולת",
+    "tips_he": ["משקולת אחת בשתי הידיים מעל הראש", "להוריד מאחורי הראש בשליטה", "מרפקים קרובים לראש"],
+    "mistakes_he": ["מרפקים שנפתחים", "קשת בגב התחתון"],
+    "media_id": "Standing_Dumbbell_Triceps_Extension"
+  },
+  {
+    "id": "dumbbell-kickback",
+    "region": "arms",
+    "muscle": "triceps",
+    "type": "free_weight",
+    "name_he": "קיקבק במשקולת",
+    "tips_he": ["גוף מוטה קדימה, זרוע עליונה מקבילה לרצפה", "ליישר את המרפק עד הסוף", "רק האמה זזה"],
+    "mistakes_he": ["זרוע עליונה שצונחת", "תנופה"],
+    "media_id": "Tricep_Dumbbell_Kickback"
+  },
+  {
+    "id": "triceps-pushdown",
+    "region": "arms",
+    "muscle": "triceps",
+    "type": "machine",
+    "name_he": "פשיטת מרפקים בכבל עליון",
+    "tips_he": ["מרפקים צמודים לגוף ולא זזים", "ליישר את הידיים עד הסוף", "לחזור עד זווית 90 מעלות"],
+    "mistakes_he": ["הטיית הגוף מעל הכבל", "מרפקים שעולים קדימה"],
+    "media_id": "Triceps_Pushdown"
+  },
+  {
+    "id": "bench-dip",
+    "region": "arms",
+    "muscle": "triceps",
+    "type": "bodyweight",
+    "name_he": "מקבילים על ספסל",
+    "tips_he": ["ידיים על קצה הספסל ברוחב כתפיים", "גב קרוב לספסל", "לרדת עד זווית 90 מעלות במרפק"],
+    "mistakes_he": ["ירידה עמוקה מדי שמעמיסה על הכתף", "מרפקים שנפתחים לצדדים"],
+    "media_id": "Bench_Dips"
+  },
+  {
+    "id": "seated-dumbbell-wrist-curl",
+    "region": "arms",
+    "muscle": "forearms",
+    "type": "free_weight",
+    "name_he": "כפיפת שורש כף יד במשקולות",
+    "tips_he": ["אמות על הירכיים, כפות כלפי מעלה", "רק שורש כף היד זז", "טווח מלא ולאט"],
+    "mistakes_he": ["הרמת האמות מהירכיים", "משקל כבד מדי"],
+    "media_id": "Seated_Dumbbell_Palms-Up_Wrist_Curl"
+  },
+  {
+    "id": "seated-dumbbell-reverse-wrist-curl",
+    "region": "arms",
+    "muscle": "forearms",
+    "type": "free_weight",
+    "name_he": "פשיטת שורש כף יד במשקולות",
+    "tips_he": ["אמות על הירכיים, כפות כלפי מטה", "להרים את גב כף היד למעלה", "משקל קל"],
+    "mistakes_he": ["תנועה מהמרפק במקום מהשורש", "תנועה מהירה"],
+    "media_id": "Seated_Dumbbell_Palms-Down_Wrist_Curl"
+  },
+  {
+    "id": "reverse-barbell-curl",
+    "region": "arms",
+    "muscle": "forearms",
+    "type": "free_weight",
+    "name_he": "כפיפת מרפקים באחיזה עליונה במוט",
+    "tips_he": ["אחיזה עליונה, כפות כלפי מטה", "מרפקים צמודים לגוף", "שורש כף יד ישר"],
+    "mistakes_he": ["שורש כף יד שנכפף", "תנופה"],
+    "media_id": "Reverse_Barbell_Curl"
+  },
+  {
+    "id": "cable-wrist-curl",
+    "region": "arms",
+    "muscle": "forearms",
+    "type": "machine",
+    "name_he": "כפיפת שורש כף יד בכבל",
+    "tips_he": ["כבל תחתון עם מוט ישר, אמות על הספסל או הירכיים", "רק שורש כף היד זז", "להחזיק שנייה למעלה"],
+    "mistakes_he": ["הרמת האמות", "טווח חלקי"],
+    "media_id": "Cable_Wrist_Curl"
+  },
+  {
+    "id": "barbell-back-squat",
+    "region": "legs",
+    "muscle": "quads",
+    "type": "free_weight",
+    "name_he": "סקוואט במוט",
+    "tips_he": ["רגליים ברוחב כתפיים, בהונות מעט החוצה", "ברכיים בכיוון הבהונות", "לרדת לפחות עד ירכיים מקבילות לרצפה"],
+    "mistakes_he": ["ברכיים שקורסות פנימה", "עקבים שמתרוממים"],
+    "media_id": "Barbell_Squat"
+  },
+  {
+    "id": "goblet-squat",
+    "region": "legs",
+    "muscle": "quads",
+    "type": "free_weight",
+    "name_he": "גובלט סקוואט",
+    "tips_he": ["משקולת או קטלבל צמודה לחזה", "חזה זקוף לאורך כל התנועה", "מרפקים בין הברכיים בתחתית"],
+    "mistakes_he": ["גב מעוגל", "עקבים שמתרוממים"],
+    "media_id": "Goblet_Squat"
+  },
+  {
+    "id": "dumbbell-lunge",
+    "region": "legs",
+    "muscle": "quads",
+    "type": "free_weight",
+    "name_he": "מכרע במשקולות",
+    "tips_he": ["צעד גדול קדימה", "לרדת עד ששתי הברכיים ב־90 מעלות", "פלג גוף עליון זקוף"],
+    "mistakes_he": ["ברך קדמית שקורסת פנימה", "צעד קצר מדי"],
+    "media_id": "Dumbbell_Lunges"
+  },
+  {
+    "id": "leg-press",
+    "region": "legs",
+    "muscle": "quads",
+    "type": "machine",
+    "name_he": "לחיצת רגליים",
+    "tips_he": ["רגליים ברוחב כתפיים באמצע הפלטה", "לרדת עד ברכיים ב־90 מעלות", "גב תחתון צמוד למשענת"],
+    "mistakes_he": ["נעילת ברכיים למעלה", "אגן שמתרומם בתחתית"],
+    "media_id": "Leg_Press"
+  },
+  {
+    "id": "bodyweight-squat",
+    "region": "legs",
+    "muscle": "quads",
+    "type": "bodyweight",
+    "name_he": "סקוואט במשקל גוף",
+    "tips_he": ["ידיים קדימה לאיזון", "לשבת לאחור כמו לכיסא", "משקל על כל כף הרגל"],
+    "mistakes_he": ["ברכיים שקורסות פנימה", "חזה שנופל קדימה"],
+    "media_id": "Bodyweight_Squat"
+  },
+  {
+    "id": "romanian-deadlift",
+    "region": "legs",
+    "muscle": "hamstrings",
+    "type": "free_weight",
+    "name_he": "דדליפט רומני",
+    "tips_he": ["ברכיים כפופות קלות וקבועות", "לדחוף את האגן לאחור, מוט צמוד לרגליים", "לרדת עד מתיחה בירך האחורית"],
+    "mistakes_he": ["גב מעוגל", "כיפוף ברכיים שהופך את התרגיל לסקוואט"],
+    "media_id": "Romanian_Deadlift"
+  },
+  {
+    "id": "dumbbell-stiff-leg-deadlift",
+    "region": "legs",
+    "muscle": "hamstrings",
+    "type": "free_weight",
+    "name_he": "דדליפט ברגליים ישרות במשקולות",
+    "tips_he": ["משקולות צמודות לרגליים", "גב ישר, מבט קדימה־מטה", "לעלות בכיווץ הישבן"],
+    "mistakes_he": ["גב מעוגל", "ירידה עמוקה מעבר לגמישות"],
+    "media_id": "Stiff-Legged_Dumbbell_Deadlift"
+  },
+  {
+    "id": "lying-leg-curl",
+    "region": "legs",
+    "muscle": "hamstrings",
+    "type": "machine",
+    "name_he": "כפיפת ברכיים בשכיבה",
+    "tips_he": ["כרית מעל העקבים", "אגן צמוד לספסל", "לחזור לאט"],
+    "mistakes_he": ["הרמת האגן", "תנופה"],
+    "media_id": "Lying_Leg_Curls"
+  },
+  {
+    "id": "barbell-hip-thrust",
+    "region": "legs",
+    "muscle": "glutes",
+    "type": "free_weight",
+    "name_he": "היפ ת'ראסט במוט",
+    "tips_he": ["גב עליון על ספסל, מוט על האגן (עם ריפוד)", "לדחוף מהעקבים עד קו ישר", "לכווץ ישבן שנייה למעלה"],
+    "mistakes_he": ["קשת בגב התחתון למעלה", "כפות רגליים רחוקות מדי"],
+    "media_id": "Barbell_Hip_Thrust"
+  },
+  {
+    "id": "dumbbell-step-up",
+    "region": "legs",
+    "muscle": "glutes",
+    "type": "free_weight",
+    "name_he": "עלייה על ספסל במשקולות",
+    "tips_he": ["כל כף הרגל על הספסל", "לדחוף מהעקב של הרגל העליונה", "לרדת בשליטה"],
+    "mistakes_he": ["דחיפה מהרגל התחתונה", "ספסל גבוה מדי"],
+    "media_id": "Dumbbell_Step_Ups"
+  },
+  {
+    "id": "cable-glute-kickback",
+    "region": "legs",
+    "muscle": "glutes",
+    "type": "machine",
+    "name_he": "בעיטה לאחור בכבל",
+    "tips_he": ["רצועה על הקרסול, כבל תחתון", "לבעוט לאחור עם כיווץ ישבן", "גב יציב ובטן מכווצת"],
+    "mistakes_he": ["קשת בגב התחתון", "תנופה"],
+    "media_id": "One-Legged_Cable_Kickback"
+  },
+  {
+    "id": "glute-bridge",
+    "region": "legs",
+    "muscle": "glutes",
+    "type": "bodyweight",
+    "name_he": "גשר ישבן",
+    "tips_he": ["שכיבה על הגב, ברכיים כפופות", "לדחוף מהעקבים", "לכווץ ישבן שנייה למעלה"],
+    "mistakes_he": ["קשת בגב במקום עבודת ישבן", "ברכיים שנפתחות"],
+    "media_id": "Butt_Lift_Bridge"
+  },
+  {
+    "id": "standing-barbell-calf-raise",
+    "region": "legs",
+    "muscle": "calves",
+    "type": "free_weight",
+    "name_he": "הרמת עקבים במוט בעמידה",
+    "tips_he": ["אפשר לעמוד על משטח מוגבה לטווח מלא", "לעלות עד הקצה ולהחזיק שנייה", "ברכיים ישרות"],
+    "mistakes_he": ["קפיצות מהירות", "טווח חלקי"],
+    "media_id": "Standing_Barbell_Calf_Raise"
+  },
+  {
+    "id": "seated-dumbbell-calf-raise",
+    "region": "legs",
+    "muscle": "calves",
+    "type": "free_weight",
+    "name_he": "הרמת עקבים בישיבה במשקולת",
+    "tips_he": ["משקולת על הברך, בהונות על משטח מוגבה", "לרדת עד מתיחה", "לעלות ולהחזיק שנייה"],
+    "mistakes_he": ["טווח קצר", "תנועה מהירה"],
+    "media_id": "Dumbbell_Seated_One-Leg_Calf_Raise"
+  },
+  {
+    "id": "standing-calf-raise-machine",
+    "region": "legs",
+    "muscle": "calves",
+    "type": "machine",
+    "name_he": "הרמת עקבים במכשיר בעמידה",
+    "tips_he": ["כתפיים מתחת לכריות", "לרדת עד מתיחה מלאה", "ברכיים ישרות אבל לא נעולות"],
+    "mistakes_he": ["כיפוף ברכיים כדי להרים", "קפיצות"],
+    "media_id": "Standing_Calf_Raises"
+  },
+  {
+    "id": "weighted-crunch",
+    "region": "core",
+    "muscle": "rectus_abdominis",
+    "type": "free_weight",
+    "name_he": "כפיפות בטן עם משקל",
+    "tips_he": ["משקולת או פלטה על החזה", "לעגל את הגב העליון ולהרים כתפיים", "לנשוף בעלייה"],
+    "mistakes_he": ["משיכה עם הצוואר", "עלייה מלאה לישיבה עם הירכיים"],
+    "media_id": "Weighted_Crunches"
+  },
+  {
+    "id": "cable-crunch",
+    "region": "core",
+    "muscle": "rectus_abdominis",
+    "type": "machine",
+    "name_he": "כפיפות בטן בכבל",
+    "tips_he": ["כריעה מול הכבל, חבל ליד הראש", "לעגל את הגב ולקרב מרפקים לברכיים", "האגן נשאר במקום"],
+    "mistakes_he": ["ירידה עם האגן במקום כיווץ בטן", "משיכה עם הידיים"],
+    "media_id": "Cable_Crunch"
+  },
+  {
+    "id": "crunch",
+    "region": "core",
+    "muscle": "rectus_abdominis",
+    "type": "bodyweight",
+    "name_he": "כפיפות בטן",
+    "tips_he": ["ידיים ליד הרקות, לא משלבות מאחורי הראש", "להרים רק את הכתפיים", "גב תחתון צמוד לרצפה"],
+    "mistakes_he": ["משיכת הראש עם הידיים", "תנופה"],
+    "media_id": "Crunches"
+  },
+  {
+    "id": "plank",
+    "region": "core",
+    "muscle": "rectus_abdominis",
+    "type": "bodyweight",
+    "name_he": "פלאנק",
+    "tips_he": ["מרפקים מתחת לכתפיים", "גוף בקו ישר, ישבן ובטן מכווצים", "לנשום באופן רגיל"],
+    "mistakes_he": ["אגן צונח", "ישבן מורם גבוה"],
+    "media_id": "Plank"
+  },
+  {
+    "id": "reverse-crunch",
+    "region": "core",
+    "muscle": "rectus_abdominis",
+    "type": "bodyweight",
+    "name_he": "כפיפות בטן הפוכות",
+    "tips_he": ["ברכיים כפופות ב־90 מעלות", "להרים את האגן מהרצפה בכיווץ בטן", "לרדת לאט"],
+    "mistakes_he": ["תנופה מהרגליים", "ידיים שדוחפות את הרצפה"],
+    "media_id": "Reverse_Crunch"
+  },
+  {
+    "id": "dumbbell-side-bend",
+    "region": "core",
+    "muscle": "obliques",
+    "type": "free_weight",
+    "name_he": "כפיפה צידית במשקולת",
+    "tips_he": ["משקולת ביד אחת, היד השנייה על המותן", "לרדת הצידה ולעלות בכיווץ הצד הנגדי", "בלי סיבוב של הגוף"],
+    "mistakes_he": ["הטיה קדימה או אחורה", "משקולות בשתי הידיים שמבטלות זו את זו"],
+    "media_id": "Dumbbell_Side_Bend"
+  },
+  {
+    "id": "cable-wood-chop",
+    "region": "core",
+    "muscle": "obliques",
+    "type": "machine",
+    "name_he": "חטיבת עצים בכבל",
+    "tips_he": ["כבל עליון, משיכה באלכסון מטה לברך הנגדית", "הסיבוב מגיע מהגו, ידיים כמעט ישרות", "לחזור לאט"],
+    "mistakes_he": ["משיכה עם הידיים בלבד", "גב מעוגל"],
+    "media_id": "Standing_Cable_Wood_Chop"
+  },
+  {
+    "id": "side-plank",
+    "region": "core",
+    "muscle": "obliques",
+    "type": "bodyweight",
+    "name_he": "פלאנק צידי",
+    "tips_he": ["מרפק מתחת לכתף", "אגן מורם, גוף בקו ישר", "מתחילים? ברכיים על הרצפה"],
+    "mistakes_he": ["אגן צונח", "גוף מסתובב קדימה"],
+    "media_id": "Side_Bridge"
+  },
+  {
+    "id": "russian-twist",
+    "region": "core",
+    "muscle": "obliques",
+    "type": "bodyweight",
+    "name_he": "טוויסט רוסי",
+    "tips_he": ["ישיבה בהטיה לאחור, גב ישר", "לסובב את הכתפיים מצד לצד", "מתקדמים? להחזיק משקולת"],
+    "mistakes_he": ["גב מעוגל", "תנועה של הידיים בלבד בלי סיבוב גו"],
+    "media_id": "Russian_Twist"
+  }
+]

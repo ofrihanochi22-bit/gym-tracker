@@ -1,0 +1,33 @@
+import { useEffect, useState } from 'react';
+import { mediaUrls } from '../catalog';
+
+/** Animates the start/end frames from Free Exercise DB by swapping them (D1). */
+export default function ExerciseDemo({ mediaId, alt }: { mediaId: string; alt: string }) {
+  const urls = mediaUrls(mediaId);
+  const [frame, setFrame] = useState(0);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+    const timer = window.setInterval(() => setFrame((f) => 1 - f), 900);
+    return () => window.clearInterval(timer);
+  }, [mediaId]);
+
+  if (failed) {
+    return <div className="demo demo--empty">ההדגמה לא זמינה כרגע (אין חיבור?)</div>;
+  }
+
+  return (
+    <div className="demo">
+      {urls.map((url, i) => (
+        <img
+          key={url}
+          src={url}
+          alt={i === 0 ? alt : ''}
+          className={frame === i ? 'demo__img is-visible' : 'demo__img'}
+          onError={() => setFailed(true)}
+        />
+      ))}
+    </div>
+  );
+}
