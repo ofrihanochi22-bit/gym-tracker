@@ -347,3 +347,35 @@ button, input, select { font: inherit; color: inherit; }
 .warmup-card__tips { font-size: 0.9rem; color: var(--muted); }
 .warmup-card .btn { align-self: flex-start; margin-top: 4px; }
 .btn--done { background: var(--ok-bg); color: var(--green); }
+
+/* ---- PWA: offline banner and update toast (D21) ---- */
+.offline-banner {
+  position: sticky;
+  top: 0;
+  z-index: 11;
+  padding: 6px 16px;
+  background: var(--warn-bg);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+}
+.toast {
+  position: fixed;
+  inset-inline: 12px;
+  bottom: calc(72px + env(safe-area-inset-bottom));
+  z-index: 20;
+  max-width: 536px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.2);
+  font-weight: 600;
+}
+.toast > span { flex: 1; }
+.btn:disabled { opacity: 0.6; cursor: default; }

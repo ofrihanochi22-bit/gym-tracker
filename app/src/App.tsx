@@ -1,6 +1,8 @@
 import { Navigate, Route, Routes } from 'react-router';
 import BottomNav from './components/BottomNav';
 import ActiveWorkoutBar from './components/ActiveWorkoutBar';
+import OfflineBanner from './components/OfflineBanner';
+import UpdateToast from './components/UpdateToast';
 import Home from './screens/Home';
 import RegionScreen from './screens/RegionScreen';
 import MuscleScreen from './screens/MuscleScreen';
@@ -13,6 +15,7 @@ import Warmup from './screens/Warmup';
 export default function App() {
   return (
     <div className="app">
+      <OfflineBanner />
       <ActiveWorkoutBar />
       <main className="content">
         <Routes>
@@ -27,6 +30,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+      <UpdateToast />
       <BottomNav />
     </div>
   );

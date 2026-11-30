@@ -1,3 +1,4 @@
+import { InstallCard, OfflineMediaCard } from '../components/OfflineSettings';
 import ScreenHeader from '../components/ScreenHeader';
 import { updateSettings, useSettings } from '../workout';
 
@@ -43,6 +44,8 @@ export default function Settings() {
           </div>
         )}
       </section>
+      <InstallCard />
+      <OfflineMediaCard />
       <section className="card">
         <strong>חשבון</strong>
         <p className="muted">התחברות עם Google וסנכרון בין מכשירים יתווספו בשלב 4. בינתיים הנתונים נשמרים רק במכשיר הזה.</p>

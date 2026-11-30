@@ -23,6 +23,7 @@ export default function ExerciseDemo({ mediaId, alt, small = false }: { mediaId:
         <img
           key={url}
           src={url}
+          crossOrigin="anonymous"
           alt={i === 0 ? alt : ''}
           className={frame === i ? 'demo__img is-visible' : 'demo__img'}
           onError={() => setFailed(true)}
