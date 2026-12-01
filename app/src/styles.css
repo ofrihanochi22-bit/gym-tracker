@@ -410,3 +410,5 @@ button, input, select { font: inherit; color: inherit; }
 .account__text { display: flex; flex-direction: column; min-width: 0; }
 .account__text .muted { overflow: hidden; text-overflow: ellipsis; }
 .notice { display: flex; flex-direction: column; gap: 8px; background: var(--warn-bg); border-radius: 10px; padding: 10px 12px; }
+.weight-step { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: -4px; }
+.chip--small { min-height: 40px; padding: 4px 14px; font-size: 0.9rem; }

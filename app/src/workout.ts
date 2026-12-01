@@ -229,3 +229,24 @@ export function useWarmup(workoutId: string | undefined) {
     toggleMove: (moveId: string) => toggle(`warmup-move:${moveId}`),
   };
 }
+
+// ---- Weight step (per exercise, kept on the device only – D26) ----
+
+export const WEIGHT_STEPS = [0.5, 1, 2.5] as const;
+const DEFAULT_WEIGHT_STEP = 1;
+const weightStepKey = (exerciseId: string) => `weight-step:${exerciseId}`;
+
+/** How much the weight −/+ buttons change by for this exercise; remembered per exercise, since machines differ. */
+export function useWeightStep(exerciseId: string) {
+  const read = () => {
+    const v = Number(localStorage.getItem(weightStepKey(exerciseId)));
+    return (WEIGHT_STEPS as readonly number[]).includes(v) ? v : DEFAULT_WEIGHT_STEP;
+  };
+  const [step, setStep] = useState(read);
+  useEffect(() => setStep(read()), [exerciseId]); // eslint-disable-line react-hooks/exhaustive-deps
+  const choose = (v: number) => {
+    localStorage.setItem(weightStepKey(exerciseId), String(v));
+    setStep(v);
+  };
+  return [step, choose] as const;
+}

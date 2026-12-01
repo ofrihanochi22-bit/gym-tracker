@@ -6,7 +6,7 @@ import RestTimer from '../components/RestTimer';
 import ScreenHeader from '../components/ScreenHeader';
 import Stepper from '../components/Stepper';
 import { formatDate, formatLog, overloadSuggestion } from '../logic';
-import { enterRegion, saveExerciseLog, useActiveWorkout, useExerciseHistory, useSettings, useSkipped, type LogInput } from '../workout';
+import { enterRegion, saveExerciseLog, useActiveWorkout, useExerciseHistory, useSettings, useSkipped, useWeightStep, WEIGHT_STEPS, type LogInput } from '../workout';
 
 export default function ExerciseScreen() {
   const { exerciseId = '' } = useParams();
@@ -16,6 +16,7 @@ export default function ExerciseScreen() {
   const history = useExerciseHistory(exerciseId);
   const settings = useSettings();
   const { isSkipped, toggle } = useSkipped(workout?.id);
+  const [weightStep, setWeightStep] = useWeightStep(exerciseId);
 
   const [form, setForm] = useState<LogInput | null>(null);
   const [saved, setSaved] = useState(false);
@@ -100,10 +101,27 @@ export default function ExerciseScreen() {
           <Stepper
             label={exercise.type === 'bodyweight' ? 'משקל נוסף' : 'משקל'}
             value={form.weight_kg}
-            step={2.5}
+            step={weightStep}
             unit='ק"ג'
             onChange={(weight_kg) => update({ weight_kg })}
           />
+          <div className="weight-step">
+            <span className="muted">קפיצות של</span>
+            <div className="chips" role="radiogroup" aria-label="גודל הקפיצה במשקל">
+              {WEIGHT_STEPS.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  role="radio"
+                  aria-checked={weightStep === s}
+                  className="chip chip--small"
+                  onClick={() => setWeightStep(s)}
+                >
+                  {s} ק"ג
+                </button>
+              ))}
+            </div>
+          </div>
           <label className="field">
             <span>הערה (לא חובה)</span>
             <input type="text" value={form.note} onChange={(e) => update({ note: e.target.value })} placeholder="למשל: הסט האחרון היה קשה" />
