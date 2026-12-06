@@ -4,6 +4,7 @@ import ProgressChart from '../components/ProgressChart';
 import ScreenHeader from '../components/ScreenHeader';
 import type { ExerciseLog } from '../db';
 import { formatDate, formatLog } from '../logic';
+import { usePlanNames } from '../plans';
 import { useAllLogs, useFinishedWorkouts } from '../workout';
 
 export default function History() {
@@ -27,6 +28,7 @@ export default function History() {
 function WorkoutList() {
   const workouts = useFinishedWorkouts();
   const logs = useAllLogs();
+  const planNames = usePlanNames();
   if (!workouts || !logs) return null;
   if (workouts.length === 0) return <p className="empty">עוד אין אימונים שהסתיימו.</p>;
 
@@ -45,7 +47,10 @@ function WorkoutList() {
           <li key={w.id} className="card">
             <details>
               <summary>
-                <strong>{formatDate(w.started_at)}</strong>
+                <strong>
+                  {formatDate(w.started_at)}
+                  {w.plan_id && planNames?.get(w.plan_id) && <span className="history__plan"> · {planNames.get(w.plan_id)}</span>}
+                </strong>
                 <span>{w.regions.map((r) => getRegion(r)?.name_he).join(' · ')}</span>
                 <span className="muted">
                   {wLogs.length === 1 ? 'תרגיל אחד' : `${wLogs.length} תרגילים`}

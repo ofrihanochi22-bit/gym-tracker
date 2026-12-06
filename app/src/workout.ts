@@ -8,7 +8,7 @@ import { scheduleSync } from './sync';
 const STALE_WORKOUT_MS = 12 * 60 * 60 * 1000;
 
 /** Owner of new records: the signed-in account (D23), or the stage-2 placeholder before the first sign-in. */
-function currentUserId(): string {
+export function currentUserId(): string {
   return getAccount()?.id ?? LOCAL_USER_ID;
 }
 
@@ -32,6 +32,26 @@ async function findActiveWorkout(): Promise<Workout | undefined> {
   return active;
 }
 
+/** Ends any open workout and starts a new one from a saved workout (D28). */
+export async function startPlanWorkout(planId: string): Promise<Workout> {
+  const active = await db.transaction('rw', db.workouts, db.exercise_logs, findActiveWorkout);
+  if (active) await endWorkout(active.id);
+  const w: Workout = {
+    id: newId(),
+    user_id: currentUserId(),
+    started_at: nowIso(),
+    ended_at: null,
+    regions: [],
+    plan_id: planId,
+    updated_at: nowIso(),
+    deleted_at: null,
+    dirty: 1,
+  };
+  await db.workouts.add(w);
+  scheduleSync();
+  return w;
+}
+
 /** Returns the active workout, starting one if needed, and records the region in it. */
 export async function enterRegion(regionId: string): Promise<Workout> {
   const workout = await db.transaction('rw', db.workouts, db.exercise_logs, async () => {
@@ -43,6 +63,7 @@ export async function enterRegion(regionId: string): Promise<Workout> {
         started_at: nowIso(),
         ended_at: null,
         regions: [],
+        plan_id: null,
         updated_at: nowIso(),
         deleted_at: null,
         dirty: 1,
@@ -76,6 +97,7 @@ export async function endWorkout(workoutId: string): Promise<void> {
     });
   }
   clearSkipped(workoutId);
+  localStorage.removeItem(planRunKey(workoutId));
   scheduleSync();
 }
 
@@ -177,6 +199,8 @@ export async function updateSettings(patch: Partial<Pick<UserSettings, 'rest_tim
 // ---- Skips (per workout, kept on the device only – D18) ----
 
 const skipKey = (workoutId: string) => `skipped:${workoutId}`;
+/** Run state of a saved workout (order, swaps, additions), kept on the device for the current workout only (D28). */
+export const planRunKey = (workoutId: string) => `plan-run:${workoutId}`;
 const SKIP_EVENT = 'skipped-changed';
 
 function readSkipped(workoutId: string): string[] {

@@ -1,9 +1,19 @@
 import { useEffect, useState } from 'react';
 
-/** Optional rest timer (FR-4a). Vibrates when the rest is over, where supported. */
-export default function RestTimer({ seconds }: { seconds: number }) {
+/**
+ * Optional rest timer (FR-4a). Vibrates when the rest is over, where supported.
+ * Each time `startSignal` grows (a set was saved in a saved workout with rest, D28), the timer starts by itself.
+ */
+export default function RestTimer({ seconds, startSignal = 0 }: { seconds: number; startSignal?: number }) {
   const [endsAt, setEndsAt] = useState<number | null>(null);
   const [now, setNow] = useState(Date.now());
+
+  useEffect(() => {
+    if (startSignal > 0) {
+      setNow(Date.now());
+      setEndsAt(Date.now() + seconds * 1000);
+    }
+  }, [startSignal, seconds]);
 
   useEffect(() => {
     if (endsAt === null) return;

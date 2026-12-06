@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Navigate, Route, Routes } from 'react-router';
+import { Navigate, Route, Routes, useLocation, useParams } from 'react-router';
 import { getAccount, refreshSession, useAccount } from './auth';
 import BottomNav from './components/BottomNav';
 import ActiveWorkoutBar from './components/ActiveWorkoutBar';
@@ -14,7 +14,26 @@ import History from './screens/History';
 import Settings from './screens/Settings';
 import Warmup from './screens/Warmup';
 import Login from './screens/Login';
+import PlanDetails from './screens/PlanDetails';
+import PlanEditor from './screens/PlanEditor';
+import PlanRun from './screens/PlanRun';
+import Plans from './screens/Plans';
 import { startSync } from './sync';
+
+/** Remount the exercise screen per exercise, so "next exercise" in a saved workout starts with a fresh form. */
+function ExerciseRoute() {
+  const { exerciseId } = useParams();
+  return <ExerciseScreen key={exerciseId} />;
+}
+
+/** Each new screen starts at the top (moving between exercises of a saved workout kept the old scroll). */
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
 
 export default function App() {
   const account = useAccount();
@@ -35,6 +54,7 @@ export default function App() {
 
   return (
     <div className="app">
+      <ScrollToTop />
       <OfflineBanner />
       <ActiveWorkoutBar />
       <main className="content">
@@ -42,7 +62,12 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/region/:regionId" element={<RegionScreen />} />
           <Route path="/region/:regionId/:muscleId" element={<MuscleScreen />} />
-          <Route path="/exercise/:exerciseId" element={<ExerciseScreen />} />
+          <Route path="/exercise/:exerciseId" element={<ExerciseRoute />} />
+          <Route path="/plans" element={<Plans />} />
+          <Route path="/plans/new" element={<PlanEditor />} />
+          <Route path="/plans/:planId" element={<PlanDetails />} />
+          <Route path="/plans/:planId/edit" element={<PlanEditor key="edit" />} />
+          <Route path="/run" element={<PlanRun />} />
           <Route path="/warmup" element={<Warmup />} />
           <Route path="/summary" element={<Summary />} />
           <Route path="/history" element={<History />} />

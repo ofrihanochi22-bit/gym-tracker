@@ -12,6 +12,34 @@ export interface Workout {
   started_at: string; // ISO timestamp
   ended_at: string | null;
   regions: string[];
+  /** The saved workout this one was started from (D28); null for a free workout. */
+  plan_id?: string | null;
+  updated_at: string;
+  deleted_at: string | null;
+  dirty: Dirty;
+}
+
+/** One exercise of a saved workout, with its target (D28). For timed exercises `reps` is seconds (D19). */
+export interface PlanItem {
+  exercise_id: string;
+  sets: number;
+  reps: number;
+  weight_kg: number;
+  /** Rest between sets; when set, the timer starts by itself after saving. null = no rest timer for this exercise. */
+  rest_seconds: number | null;
+  /** Done alternately with the next exercise: one set here, one set there (D29). Pairs of two only. */
+  paired_with_next?: boolean;
+}
+
+/** A saved workout (D28): a named, ordered list of catalog exercises with targets. */
+export interface WorkoutPlan {
+  id: string;
+  user_id: string;
+  name: string;
+  sort_order: number;
+  items: PlanItem[];
+  last_used_at: string | null;
+  created_at: string;
   updated_at: string;
   deleted_at: string | null;
   dirty: Dirty;
@@ -57,6 +85,7 @@ export const db = new Dexie('gym-tracker') as Dexie & {
   workouts: EntityTable<Workout, 'id'>;
   exercise_logs: EntityTable<ExerciseLog, 'id'>;
   user_settings: EntityTable<UserSettings, 'user_id'>;
+  workout_plans: EntityTable<WorkoutPlan, 'id'>;
   meta: EntityTable<Meta, 'key'>;
 };
 
@@ -91,6 +120,11 @@ db.version(2)
       s.dirty = 1;
     });
   });
+
+// v3 (D28): saved workouts.
+db.version(3).stores({
+  workout_plans: 'id, user_id, dirty',
+});
 
 export function newId(): string {
   return crypto.randomUUID();
