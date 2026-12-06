@@ -3,53 +3,155 @@
     "id": "chest",
     "name_he": "חזה",
     "muscles": [
-      { "id": "upper_chest", "name_he": "חזה עליון" },
-      { "id": "mid_lower_chest", "name_he": "חזה אמצעי/תחתון" }
+      {
+        "id": "upper_chest",
+        "name_he": "חזה עליון",
+        "about_he": "החלק העליון (הראש הבריחי) של שריר החזה הגדול. מרים את הזרוע קדימה ולמעלה ומקרב אותה למרכז הגוף.",
+        "train_he": "לחיצות ופרפרים על ספסל בשיפוע חיובי של 30–45 מעלות.",
+        "source_url": "https://en.wikipedia.org/wiki/Pectoralis_major"
+      },
+      {
+        "id": "mid_lower_chest",
+        "name_he": "חזה אמצעי/תחתון",
+        "about_he": "החלק העיקרי (הראש החזי) של שריר החזה הגדול. מקרב את הזרוע למרכז הגוף ומוריד אותה מלמעלה למטה.",
+        "train_he": "לחיצות חזה על ספסל ישר או בשיפוע שלילי, פרפרים ומקבילים.",
+        "source_url": "https://en.wikipedia.org/wiki/Pectoralis_major"
+      }
     ]
   },
   {
     "id": "back",
     "name_he": "גב",
     "muscles": [
-      { "id": "lats", "name_he": "גב רחב (לאטס)" },
-      { "id": "upper_back_traps", "name_he": "גב עליון/טרפז" },
-      { "id": "lower_back", "name_he": "גב תחתון" }
+      {
+        "id": "lats",
+        "name_he": "גב רחב (לאטס)",
+        "about_he": "השריר הרחב ביותר בגב, מבית השחי ועד הגב התחתון. מושך את הזרוע למטה ולאחור, אל הגוף.",
+        "train_he": "מתח, פולי עליון וחתירות, עם מרפקים שנמשכים קרוב לגוף.",
+        "source_url": "https://en.wikipedia.org/wiki/Latissimus_dorsi_muscle"
+      },
+      {
+        "id": "upper_back_traps",
+        "name_he": "גב עליון/טרפז",
+        "about_he": "הטרפז והשרירים שבין השכמות. מרימים את השכמות, מקרבים אותן זו לזו ומייצבים אותן.",
+        "train_he": "חתירות עם קירוב שכמות בסוף התנועה, ומשיכות כתפיים לחלק העליון של הטרפז.",
+        "source_url": "https://en.wikipedia.org/wiki/Trapezius"
+      },
+      {
+        "id": "lower_back",
+        "name_he": "גב תחתון",
+        "about_he": "זוקפי הגו, שני טורי שרירים לאורך עמוד השדרה. מיישרים את הגב ומייצבים אותו.",
+        "train_he": "דדליפט, גוד מורנינג ופשיטות גו, תמיד עם גב ישר.",
+        "source_url": "https://en.wikipedia.org/wiki/Erector_spinae_muscles"
+      }
     ]
   },
   {
     "id": "shoulders",
     "name_he": "כתפיים",
     "muscles": [
-      { "id": "front_delts", "name_he": "כתף קדמית" },
-      { "id": "side_delts", "name_he": "כתף צידית" },
-      { "id": "rear_delts", "name_he": "כתף אחורית" }
+      {
+        "id": "front_delts",
+        "name_he": "כתף קדמית",
+        "about_he": "החלק הקדמי של שריר הדלתא. מרים את הזרוע קדימה.",
+        "train_he": "לחיצות כתפיים והרחקות קדמיות. עובד גם בלחיצות חזה.",
+        "source_url": "https://en.wikipedia.org/wiki/Deltoid_muscle"
+      },
+      {
+        "id": "side_delts",
+        "name_he": "כתף צידית",
+        "about_he": "החלק האמצעי של שריר הדלתא. מרים את הזרוע הצידה ונותן לכתפיים את הרוחב.",
+        "train_he": "הרחקות צידיות במשקל קל ובשליטה, וחתירה אנכית.",
+        "source_url": "https://en.wikipedia.org/wiki/Deltoid_muscle"
+      },
+      {
+        "id": "rear_delts",
+        "name_he": "כתף אחורית",
+        "about_he": "החלק האחורי של שריר הדלתא. מושך את הזרוע לאחור ומסובב אותה החוצה.",
+        "train_he": "פרפר הפוך, פייס פול וחתירות עם מרפקים פתוחים לצדדים.",
+        "source_url": "https://en.wikipedia.org/wiki/Deltoid_muscle"
+      }
     ]
   },
   {
     "id": "arms",
     "name_he": "ידיים",
     "muscles": [
-      { "id": "biceps", "name_he": "יד קדמית (ביספס)" },
-      { "id": "triceps", "name_he": "יד אחורית (טריספס)" },
-      { "id": "forearms", "name_he": "אמות" }
+      {
+        "id": "biceps",
+        "name_he": "יד קדמית (ביספס)",
+        "about_he": "השריר הדו־ראשי בחזית הזרוע. מכופף את המרפק ומסובב את כף היד כלפי מעלה.",
+        "train_he": "כפיפות מרפקים במוט, במשקולות ובכבל, עם מרפקים יציבים ליד הגוף.",
+        "source_url": "https://en.wikipedia.org/wiki/Biceps"
+      },
+      {
+        "id": "triceps",
+        "name_he": "יד אחורית (טריספס)",
+        "about_he": "השריר התלת־ראשי בגב הזרוע, החלק הגדול שלה. מיישר את המרפק.",
+        "train_he": "פשיטות מרפקים בכבל ומעל הראש, לחיצה באחיזה צרה ומקבילים.",
+        "source_url": "https://en.wikipedia.org/wiki/Triceps"
+      },
+      {
+        "id": "forearms",
+        "name_he": "אמות",
+        "about_he": "השרירים שמכופפים ומיישרים את שורש כף היד והאצבעות. אחראים על כוח האחיזה.",
+        "train_he": "כפיפות ופשיטות שורש כף יד, כפיפה באחיזה עליונה והליכת חקלאי.",
+        "source_url": "https://en.wikipedia.org/wiki/Forearm"
+      }
     ]
   },
   {
     "id": "legs",
     "name_he": "רגליים",
     "muscles": [
-      { "id": "quads", "name_he": "ארבע־ראשי" },
-      { "id": "hamstrings", "name_he": "המסטרינג" },
-      { "id": "glutes", "name_he": "ישבן" },
-      { "id": "calves", "name_he": "תאומים" }
+      {
+        "id": "quads",
+        "name_he": "ארבע־ראשי",
+        "about_he": "ארבעה שרירים בחזית הירך. מיישרים את הברך.",
+        "train_he": "סקוואט, לחיצת רגליים, מכרעים ופשיטת ברכיים.",
+        "source_url": "https://en.wikipedia.org/wiki/Quadriceps_femoris_muscle"
+      },
+      {
+        "id": "hamstrings",
+        "name_he": "המסטרינג",
+        "about_he": "השרירים בגב הירך. מכופפים את הברך ומיישרים את מפרק הירך.",
+        "train_he": "כדאי לשלב שני סוגים: תנועת ציר בירך (דדליפט רומני) וכפיפות ברכיים.",
+        "source_url": "https://en.wikipedia.org/wiki/Hamstring"
+      },
+      {
+        "id": "glutes",
+        "name_he": "ישבן",
+        "about_he": "הישבן הגדול, השריר הגדול בגוף. מיישר את מפרק הירך ודוחף את האגן קדימה.",
+        "train_he": "היפ ת'ראסט, גשר ישבן, סקוואט ומכרעים.",
+        "source_url": "https://en.wikipedia.org/wiki/Gluteus_maximus"
+      },
+      {
+        "id": "calves",
+        "name_he": "תאומים",
+        "about_he": "התאומים והסולאוס בגב השוק. מרימים את העקב ודוחפים את כף הרגל.",
+        "train_he": "הרמות עקבים בעמידה (ברך ישרה) ובישיבה (ברך כפופה), בטווח תנועה מלא.",
+        "source_url": "https://en.wikipedia.org/wiki/Triceps_surae_muscle"
+      }
     ]
   },
   {
     "id": "core",
     "name_he": "בטן / ליבה",
     "muscles": [
-      { "id": "rectus_abdominis", "name_he": "בטן ישרה" },
-      { "id": "obliques", "name_he": "אלכסונים" }
+      {
+        "id": "rectus_abdominis",
+        "name_he": "בטן ישרה",
+        "about_he": "השריר שלאורך חזית הבטן (\"הקוביות\"). מכופף את הגו קדימה ומייצב אותו.",
+        "train_he": "כפיפות בטן, הרמות רגליים ופלאנק.",
+        "source_url": "https://en.wikipedia.org/wiki/Rectus_abdominis_muscle"
+      },
+      {
+        "id": "obliques",
+        "name_he": "אלכסונים",
+        "about_he": "השרירים בצדי הבטן. מסובבים את הגו, מטים אותו הצידה ומונעים סיבוב לא רצוי.",
+        "train_he": "כפיפות צידיות, חטיבת עצים, פלאנק צידי ופאלוף פרס.",
+        "source_url": "https://en.wikipedia.org/wiki/Abdominal_external_oblique_muscle"
+      }
     ]
   }
 ]

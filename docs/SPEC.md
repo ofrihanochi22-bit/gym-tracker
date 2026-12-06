@@ -62,8 +62,8 @@
 
 ## 5ב. מודל נתונים (טיוטה)
 - `warmup` (קטלוג סטטי ב־JSON, `app/data/warmup.json`): id, name_he, media_id, dose_he, tips_he[], regions[] (ריק = מתאים לכל אימון).
-- `regions` (קטלוג סטטי ב־JSON, `app/data/regions.json`): id, name_he, muscles[{id, name_he}] – שמות בעברית וסדר התצוגה של אזורים ושרירים.
-- `exercises` (קטלוג סטטי ב־JSON, `app/data/exercises.json`): id, region, muscle, type (`free_weight` / `machine` / `bodyweight`), name_he, tips_he[], mistakes_he[], media_id (מזהה ב־Free Exercise DB).
+- `regions` (קטלוג סטטי ב־JSON, `app/data/regions.json`): id, name_he, muscles[{id, name_he, about_he, train_he, source_url}] – שמות בעברית וסדר התצוגה של אזורים ושרירים, ולכל שריר משפט הסבר, משפט על אימון ומקור (D27).
+- `exercises` (קטלוג סטטי ב־JSON, `app/data/exercises.json`): id, region, muscle, type (`barbell` / `dumbbell` / `machine` / `cable` / `bodyweight`, D27), name_he, tips_he[], mistakes_he[], media_id (מזהה ב־Free Exercise DB), youtube_id (אופציונלי, D27).
 - `workouts`: id, user_id, started_at, ended_at, regions[], updated_at, deleted_at.
 - `exercise_logs`: id, workout_id, user_id, exercise_id, sets, reps, weight_kg, note, created_at, updated_at, deleted_at.
 - `user_settings`: user_id, rest_timer_enabled, rest_seconds, updated_at.
@@ -135,3 +135,4 @@
 | D24 | סנכרון | המכשיר הוא המקור הראשי (local-first). כל כתיבה מסמנת `dirty`. הסנכרון דוחף שורות מסומנות (upsert) ומושך שורות שה־`updated_at` שלהן בשרת חדש מהסמן האחרון. שינוי מקומי שעוד לא נדחף לא נדרס. בפועל, המכשיר האחרון שדוחף קובע. הסנכרון רץ אחרי כל שמירה (השהיה של 2 שניות), בפתיחה, בחזרת חיבור, בחזרה לאפליקציה וכל 5 דקות. בהתנתקות הנתונים נמחקים מהמכשיר. |
 | D25 | מחיקה רכה | מחיקת תרגיל מאימון, או ביטול אימון ריק, מסמנת `deleted_at` ולא מוחקת שורה. כך המחיקה מגיעה לכל המכשירים. |
 | D26 | קפיצות משקל והרחבת הקטלוג | בכל תרגיל בוחרים את גודל הקפיצה של כפתורי המשקל: 0.5, 1 או 2.5 ק"ג (ברירת מחדל 1), במקום 2.5 קבוע. הבחירה נשמרת במכשיר לכל תרגיל בנפרד, כי לכל מכשיר קפיצות משלו, ולא מסונכרנת. הקטלוג הורחב ב־38 תרגילים נפוצים מ־Free Exercise DB (בעיקר מכשירים וכבלים), סך הכול 109. |
+| D27 | קטגוריות, מידע על שרירים וסרטונים | (א) הקטגוריה `free_weight` פוצלה ל־`barbell` (מוט, כולל EZ ו־T-בר) ול־`dumbbell` (משקולות יד, קטלבל וכדור כוח), ו־`cable` הופרד מ־`machine`. סדר התצוגה: מוט, משקולות יד, מכשיר, כבלים, משקל גוף. מחליף חלקית את D13. (ב) במסך השריר מוצג איור SVG שצויר בקוד (גוף כהה מלפנים ומאחור, השריר באדום), משפט הסבר ומשפט על איך מאמנים, עם קישור למקור בוויקיפדיה. (ג) ברשימת התרגילים מוצגת תמונה סטטית קטנה (פריים ההתחלה מ־Free Exercise DB). (ד) מתחת להדגמה מוצג סרטון הדרכה קצר מיוטיוב (`youtube-nocookie`) בתוך האפליקציה. הוא נטען רק בלחיצה, ורק עם חיבור. לכל תרגיל נבחר סרטון ידנית, ונבדק ב־oEmbed שהוא קיים ומותר להטמעה. ל־117 מתוך 120 התרגילים יש סרטון. לכפיפת שורש כף יד בכבל, להרחקת ירכיים במכשיר ולהרמת עקבים בישיבה במשקולת לא נמצא סרטון מתאים, ולכן לא מוצג בהם נגן. (ה) נוספו 10 תרגילים, סך הכול 120. הליכת חקלאי נמדדת בזמן, כמו הפלאנק (D19). |

@@ -32,3 +32,10 @@ export default function ExerciseDemo({ mediaId, alt, small = false }: { mediaId:
     </div>
   );
 }
+
+/** Small static start frame for exercise lists (D27). Hidden if it fails to load. */
+export function ExerciseThumb({ mediaId }: { mediaId: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return <span className="thumb thumb--empty" aria-hidden="true" />;
+  return <img className="thumb" src={mediaUrls(mediaId)[0]} crossOrigin="anonymous" alt="" loading="lazy" onError={() => setFailed(true)} />;
+}

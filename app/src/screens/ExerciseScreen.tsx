@@ -5,6 +5,7 @@ import ExerciseDemo from '../components/ExerciseDemo';
 import RestTimer from '../components/RestTimer';
 import ScreenHeader from '../components/ScreenHeader';
 import Stepper from '../components/Stepper';
+import YouTubeDemo from '../components/YouTubeDemo';
 import { formatDate, formatLog, overloadSuggestion } from '../logic';
 import { enterRegion, saveExerciseLog, useActiveWorkout, useExerciseHistory, useSettings, useSkipped, useWeightStep, WEIGHT_STEPS, type LogInput } from '../workout';
 
@@ -61,6 +62,7 @@ export default function ExerciseScreen() {
       <ScreenHeader title={exercise.name_he} subtitle={`${muscle?.name_he ?? ''} · ${TYPE_LABEL[exercise.type]}`} back={backTo} />
 
       <ExerciseDemo mediaId={exercise.media_id} alt={exercise.name_he} />
+      {exercise.youtube_id && <YouTubeDemo videoId={exercise.youtube_id} title={exercise.name_he} />}
 
       <section className="card">
         <h2 className="card__title">דגשי ביצוע</h2>

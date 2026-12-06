@@ -2,7 +2,7 @@ import exercisesJson from '../data/exercises.json';
 import regionsJson from '../data/regions.json';
 import warmupJson from '../data/warmup.json';
 
-export type ExerciseType = 'free_weight' | 'machine' | 'bodyweight';
+export type ExerciseType = 'barbell' | 'dumbbell' | 'machine' | 'cable' | 'bodyweight';
 
 export interface Exercise {
   id: string;
@@ -13,11 +13,18 @@ export interface Exercise {
   tips_he: string[];
   mistakes_he: string[];
   media_id: string;
+  /** Short YouTube demo (D27). Missing when no suitable video was found. */
+  youtube_id?: string;
 }
 
 export interface Muscle {
   id: string;
   name_he: string;
+  /** One sentence: where the muscle is and what it does. */
+  about_he: string;
+  /** One sentence: how to train it. */
+  train_he: string;
+  source_url: string;
 }
 
 export interface Region {
@@ -65,18 +72,20 @@ export function exercisesFor(regionId: string, muscleId: string): Exercise[] {
   return exercises.filter((e) => e.region === regionId && e.muscle === muscleId);
 }
 
-/** Static holds: the "reps" field stores seconds held (D19). */
-const TIMED_EXERCISE_IDS = new Set(['plank', 'side-plank']);
+/** Timed exercises: the "reps" field stores seconds (D19). */
+const TIMED_EXERCISE_IDS = new Set(['plank', 'side-plank', 'farmers-walk']);
 
 export function isTimed(exerciseId: string): boolean {
   return TIMED_EXERCISE_IDS.has(exerciseId);
 }
 
-export const TYPE_ORDER: ExerciseType[] = ['free_weight', 'machine', 'bodyweight'];
+export const TYPE_ORDER: ExerciseType[] = ['barbell', 'dumbbell', 'machine', 'cable', 'bodyweight'];
 
 export const TYPE_LABEL: Record<ExerciseType, string> = {
-  free_weight: 'משקולות חופשיות',
+  barbell: 'מוט',
+  dumbbell: 'משקולות יד וקטלבל',
   machine: 'מכשיר',
+  cable: 'כבלים',
   bodyweight: 'משקל גוף',
 };
 

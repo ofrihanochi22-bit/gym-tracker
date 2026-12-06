@@ -187,6 +187,10 @@ button, input, select { font: inherit; color: inherit; }
 }
 .list-row__main { flex: 1; min-height: 64px; display: flex; flex-direction: column; justify-content: center; padding: 10px 14px; }
 .list-row__title { font-weight: 600; font-size: 1.05rem; }
+.list-row__main--thumb { flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; padding-inline-start: 8px; }
+.list-row__text { display: flex; flex-direction: column; min-width: 0; }
+.thumb { flex: none; width: 56px; height: 56px; border-radius: 10px; object-fit: cover; background: #fff; border: 1px solid var(--border); }
+.thumb--empty { background: var(--surface-2); }
 .list-row.is-skipped { opacity: 0.5; }
 .list-row.is-skipped .list-row__title { text-decoration: line-through; }
 .check { color: var(--green); }
@@ -241,6 +245,24 @@ button, input, select { font: inherit; color: inherit; }
 .demo__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 0.25s; }
 .demo__img.is-visible { opacity: 1; }
 .demo--empty { display: grid; place-items: center; color: var(--muted); background: var(--surface-2); padding: 16px; text-align: center; }
+
+/* ---- YouTube tutorial (D27) ---- */
+.yt { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000; border: 1px solid var(--border); padding: 0; }
+.yt__frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt__poster { cursor: pointer; }
+.yt__poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
+.yt__play { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(50%, -50%); width: 64px; height: 44px; border-radius: 12px; background: #e62117; color: #fff; display: grid; place-items: center; font-size: 1.3rem; }
+.yt__caption { position: absolute; inset-inline: 0; inset-block-end: 0; padding: 6px 10px; background: rgba(0, 0, 0, 0.6); color: #fff; font-size: 0.85rem; text-align: start; }
+.yt--offline { aspect-ratio: auto; background: var(--surface-2); padding: 12px; margin: 0; text-align: center; }
+
+/* ---- Muscle info (D27) ---- */
+.muscle-info p { margin: 0; line-height: 1.5; }
+.muscle-info__source { font-size: 0.8rem; }
+.muscle-figure { width: 100%; max-width: 240px; height: auto; align-self: center; }
+.mf-body { fill: #3a3f4a; }
+.mf-muscle { fill: #4d5361; }
+.mf-muscle.is-target { fill: #e53935; }
+.mf-label { fill: var(--muted); font-size: 9px; }
 
 /* ---- Log form ---- */
 .stepper-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
