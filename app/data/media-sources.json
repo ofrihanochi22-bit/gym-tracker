@@ -1,0 +1,18 @@
+{
+  "_comment": "Ad-free video sources (D32). Default order and instances, used until the hourly check (scripts/check-media.mts) publishes media-status.json, and as the candidate list for that check.",
+  "order": ["piped", "invidious", "youtube"],
+  "piped": [
+    "https://api.piped.private.coffee",
+    "https://pipedapi.ducks.party",
+    "https://pipedapi.kavin.rocks",
+    "https://pipedapi.adminforge.de",
+    "https://pipedapi.leptons.xyz",
+    "https://pipedapi.reallyaweso.me"
+  ],
+  "invidious": [
+    "https://yt.chocolatemoo53.com",
+    "https://inv.nadeko.net",
+    "https://invidious.nerdvpn.de",
+    "https://invidious.tiekoetter.com"
+  ]
+}

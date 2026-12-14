@@ -267,6 +267,8 @@ button, input, select { font: inherit; color: inherit; }
 .yt__poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
 .yt__play { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(50%, -50%); width: 64px; height: 44px; border-radius: 12px; background: #e62117; color: #fff; display: grid; place-items: center; font-size: 1.3rem; }
 .yt__caption { position: absolute; inset-inline: 0; inset-block-end: 0; padding: 6px 10px; background: rgba(0, 0, 0, 0.6); color: #fff; font-size: 0.85rem; text-align: start; }
+.yt__status { position: absolute; inset-block-start: 50%; inset-inline: 0; transform: translateY(-50%); text-align: center; color: #fff; font-size: 0.95rem; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); pointer-events: none; }
+.yt__poster:disabled { cursor: progress; }
 .yt--offline { aspect-ratio: auto; background: var(--surface-2); padding: 12px; margin: 0; text-align: center; }
 
 /* ---- Muscle info (D27) ---- */
