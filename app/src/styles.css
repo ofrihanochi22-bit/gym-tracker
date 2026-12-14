@@ -97,11 +97,25 @@ button, input, select { font: inherit; color: inherit; }
   z-index: 10;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 16px;
+  gap: 8px;
+  padding-block: 6px;
+  padding-inline: 16px 8px;
   background: var(--accent);
   color: var(--accent-text);
   font-weight: 600;
+}
+.active-bar__link { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 4px 0; color: inherit; text-decoration: none; }
+.active-bar__stop {
+  flex: none;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
 }
 .active-bar__dot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; animation: pulse 1.6s infinite; }
 .active-bar__action { margin-inline-start: auto; }

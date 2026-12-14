@@ -5,6 +5,7 @@ import { ExerciseThumb } from '../components/ExerciseDemo';
 import ExercisePicker from '../components/ExercisePicker';
 import { formatTarget } from '../components/PlanItemCard';
 import ScreenHeader from '../components/ScreenHeader';
+import StopWorkoutButton from '../components/StopWorkoutButton';
 import { formatLog } from '../logic';
 import { canMove, defaultItem, latestLogs, partnerIndex, usePlanRun } from '../plans';
 import { pairClass } from './PlanDetails';
@@ -120,6 +121,7 @@ export default function PlanRun() {
         <button type="button" className={`btn btn--big ${firstOpen ? 'btn--secondary' : 'btn--primary'}`} onClick={() => navigate('/summary')}>
           לסיכום האימון
         </button>
+        <StopWorkoutButton workoutId={workout.id} className="btn btn--ghost btn--danger" />
       </div>
 
       {picker?.mode === 'add' && (
