@@ -1,4 +1,5 @@
 import { Link, useNavigate } from 'react-router';
+import { InstallCard } from '../components/OfflineSettings';
 import { regions } from '../catalog';
 import { daysLabel, daysSince, freshness, lastTrainedByRegion, recommendRegion } from '../logic';
 import { usePlans } from '../plans';
@@ -25,6 +26,7 @@ export default function Home() {
           <h1>{workout ? 'איזה אזור עכשיו?' : 'איזה חלק בגוף אתה רוצה לאמן?'}</h1>
         </div>
       </header>
+      <InstallCard dismissible />
       {plans && (
         <section className="plans-row" aria-label="האימונים שלי">
           <div className="plans-row__head">

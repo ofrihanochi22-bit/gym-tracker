@@ -655,3 +655,10 @@ button, input, select { font: inherit; color: inherit; }
 }
 .pair-suggest__btn--add { border-style: dashed; }
 .pair-suggest__tag { flex: none; padding: 2px 8px; border-radius: 999px; background: var(--ok-bg); color: var(--green); font-size: 0.78rem; font-weight: 700; }
+
+/* ---- Install hint ---- */
+.install-card__head { display: flex; align-items: center; justify-content: space-between; }
+.install-card__close {
+  min-width: 44px; min-height: 44px; margin: -10px;
+  border: none; background: none; color: var(--muted); font-size: 1.1rem;
+}

@@ -1,12 +1,30 @@
 import { useEffect, useState } from 'react';
-import { downloadAllMedia, getMediaCacheStatus, isIos, isStandalone, useInstallPrompt, useOnline, type MediaCacheStatus } from '../offline';
+import { downloadAllMedia, getMediaCacheStatus, isAndroid, isIos, isStandalone, useInstallPrompt, useOnline, type MediaCacheStatus } from '../offline';
 
-export function InstallCard() {
+const HINT_DISMISSED = 'install-hint-dismissed';
+
+/** Install guide. On the home screen (dismissible) it shows only on phones, until closed. */
+export function InstallCard({ dismissible = false }: { dismissible?: boolean }) {
   const { canInstall, install } = useInstallPrompt();
-  if (isStandalone()) return null;
+  const [dismissed, setDismissed] = useState(() => dismissible && localStorage.getItem(HINT_DISMISSED) === '1');
+  if (isStandalone() || dismissed) return null;
+  if (dismissible && !isIos() && !isAndroid()) return null;
+
+  function dismiss() {
+    localStorage.setItem(HINT_DISMISSED, '1');
+    setDismissed(true);
+  }
+
   return (
     <section className="card">
-      <strong>התקנה על הטלפון</strong>
+      <div className="install-card__head">
+        <strong>התקנה על הטלפון</strong>
+        {dismissible && (
+          <button type="button" className="install-card__close" aria-label="סגירה" onClick={dismiss}>
+            ✕
+          </button>
+        )}
+      </div>
       {canInstall ? (
         <>
           <p className="muted">האפליקציה תיפתח ממסך הבית, במסך מלא, וגם בלי חיבור.</p>
@@ -15,10 +33,13 @@ export function InstallCard() {
           </button>
         </>
       ) : isIos() ? (
-        <p className="muted">בספארי: כפתור השיתוף ⬆️ ← "הוספה למסך הבית".</p>
+        <p className="muted">
+          כפתור השיתוף ⬆️ ← "הוספה למסך הבית" ← "הוסף". אחרי ההתקנה צריך להתחבר שוב מתוך האפליקציה.
+        </p>
       ) : (
         <p className="muted">בתפריט הדפדפן (⋮): "התקנת אפליקציה" או "הוספה למסך הבית".</p>
       )}
+      {dismissible && <p className="muted">ההסבר נמצא גם בהגדרות.</p>}
     </section>
   );
 }

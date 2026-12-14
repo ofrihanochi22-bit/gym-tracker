@@ -97,7 +97,12 @@ export function isStandalone(): boolean {
 }
 
 export function isIos(): boolean {
-  return /iphone|ipad|ipod/i.test(navigator.userAgent);
+  // iPadOS Safari reports a Mac user agent; touch support tells it apart.
+  return /iphone|ipad|ipod/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+}
+
+export function isAndroid(): boolean {
+  return /android/i.test(navigator.userAgent);
 }
 
 export function useInstallPrompt() {
